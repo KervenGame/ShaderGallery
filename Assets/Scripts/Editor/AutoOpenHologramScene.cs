@@ -55,11 +55,23 @@ namespace ShaderGallery.EditorTools
         [MenuItem("ShaderGallery/打开全息投影演示场景")]
         public static void OpenFromMenu()
         {
+            OpenSceneSafe(ScenePath);
+        }
+
+        [MenuItem("ShaderGallery/打开能量球演示场景")]
+        public static void OpenEnergyOrbFromMenu()
+        {
+            OpenSceneSafe("Assets/Demo/Scenes/EnergyOrb.unity");
+        }
+
+        private static void OpenSceneSafe(string path)
+        {
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
             {
-                EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+                EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
             }
         }
     }
 }
+
 
