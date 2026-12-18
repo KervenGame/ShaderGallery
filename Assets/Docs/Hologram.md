@@ -60,7 +60,8 @@ Hologram.unity
 
 **方式二：运行时滑条面板**
 点 Play 后，左上角会自动生成一组滑条，拖动即时改变材质，无需手工搭 UI。
-若不需要，把 `showRuntimePanel` 取消勾选即可。
+- 面板高度跟随内容自适应，内容过多或窗口过小时自动出现滚动条，不会溢出屏幕
+- 若不需要，把 `showRuntimePanel` 取消勾选即可
 
 **方式三：直接改材质资产**
 选中 `Assets/Materials/Hologram.mat`，Inspector 里的参数同样实时生效。
@@ -82,4 +83,5 @@ Unity.exe -batchmode -quit -projectPath <项目路径> `
 - 顶点扰动 + 三角面撕裂，强化"信号不稳"
 - 接入后处理 Bloom 让边缘更亮
 - 换成 ShaderGraph 版本作为教学对照
+
 

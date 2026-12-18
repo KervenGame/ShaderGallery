@@ -26,6 +26,12 @@ namespace ShaderGallery.EditorTools
 
         private static void TryOpen()
         {
+            // 进入播放模式后不允许再调用 OpenScene，直接跳过
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                return;
+            }
+
             var active = SceneManager.GetActiveScene();
 
             // 用户已经打开了具体场景，不打断
@@ -56,3 +62,4 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
