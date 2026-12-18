@@ -1,3 +1,4 @@
+using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -6,63 +7,56 @@ using UnityEngine.SceneManagement;
 namespace ShaderGallery.EditorTools
 {
     /// <summary>
-    /// 打开工程时若当前是空白未命名场景，自动打开全息投影演示场景。
+    /// 打开工程时的场景入口。
+    /// 首次打开工程会进入全息投影场景（之后不再自动切换，避免打断你的工作）。
+    /// 想切到别的场景请用 ShaderGallery 菜单，或直接双击场景文件。
     /// </summary>
     [InitializeOnLoad]
     public static class AutoOpenHologramScene
     {
-        private const string PrefKey = "ShaderGallery.AutoOpenedHologram";
-        private const string ScenePath = "Assets/Demo/Scenes/Hologram.unity";
+        private const string DefaultScene = "Assets/Demo/Scenes/Hologram.unity";
+        private const string AutoOpenedKey = "ShaderGallery.AutoOpenedScene";
 
         static AutoOpenHologramScene()
         {
-            if (EditorPrefs.GetBool(PrefKey, false))
+            if (EditorPrefs.GetBool(AutoOpenedKey, false))
             {
                 return;
             }
 
-            EditorApplication.delayCall += TryOpen;
+            EditorApplication.delayCall += TryOpenFirstTime;
         }
 
-        private static void TryOpen()
+        private static void TryOpenFirstTime()
         {
-            // 进入播放模式后不允许再调用 OpenScene，直接跳过
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 return;
             }
 
+            // 已经有场景打开（用户自己双击的），不打断
             var active = SceneManager.GetActiveScene();
-
-            // 用户已经打开了具体场景，不打断
             if (!string.IsNullOrEmpty(active.path))
             {
-                EditorPrefs.SetBool(PrefKey, true);
+                EditorPrefs.SetBool(AutoOpenedKey, true);
                 return;
             }
 
-            if (!System.IO.File.Exists(ScenePath))
+            if (!File.Exists(DefaultScene))
             {
                 return;
             }
 
-            // 当前是 Untitled 空场景：直接切到演示场景（不弹保存框）
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
-            EditorPrefs.SetBool(PrefKey, true);
-            Debug.Log("[AutoOpenHologramScene] 已自动打开全息投影演示场景");
+            EditorPrefs.SetBool(AutoOpenedKey, true);
+            EditorSceneManager.OpenScene(DefaultScene, OpenSceneMode.Single);
+            Debug.Log("[AutoOpenHologramScene] 首次打开工程，已进入全息投影演示场景");
         }
 
-        [MenuItem("ShaderGallery/打开全息投影演示场景")]
-        public static void OpenFromMenu()
-        {
-            OpenSceneSafe(ScenePath);
-        }
+        [MenuItem("ShaderGallery/打开全息投影演示场景", false, 0)]
+        public static void OpenFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/Hologram.unity");
 
-        [MenuItem("ShaderGallery/打开能量球演示场景")]
-        public static void OpenEnergyOrbFromMenu()
-        {
-            OpenSceneSafe("Assets/Demo/Scenes/EnergyOrb.unity");
-        }
+        [MenuItem("ShaderGallery/打开能量球演示场景", false, 1)]
+        public static void OpenEnergyOrbFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/EnergyOrb.unity");
 
         private static void OpenSceneSafe(string path)
         {
@@ -73,5 +67,3 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
-
-
