@@ -1,12 +1,14 @@
 # ShaderGallery
 
+![全息投影预览](Screenshots/Hologram_Preview.png)
+
 基于 Unity URP + ShaderGraph 的可交互式特效展示库。每个效果做成独立展台，支持运行时调参，并附带实现原理说明。
 
 ## 技术栈
 
-- Unity 2022 LTS 或更高版本
+- Unity 6000.0.46f1（Unity 6 LTS）
 - Universal Render Pipeline (URP)
-- ShaderGraph + 少量 HLSL 自定义节点
+- ShaderGraph + 手写 HLSL（复杂效果走 HLSL，便于阅读与调优）
 
 ## 项目结构
 
@@ -29,7 +31,7 @@ ShaderGallery/
 ## 效果清单（规划中）
 
 ### 第一阶段 · 基础
-- [ ] 全息投影（Hologram）
+- [x] 全息投影（Hologram）
 - [ ] 能量球 / Loading 水球
 - [ ] 溶解效果（Dissolve）
 - [ ] 卡通水面
@@ -64,3 +66,6 @@ ShaderGallery/
 ## 参考
 
 - [林新发：Unity ShaderGraph 使用教程与各种特效案例](https://linxinfa.blog.csdn.net/article/details/108049048)
+
+
+
