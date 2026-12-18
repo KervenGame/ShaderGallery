@@ -177,17 +177,20 @@ namespace ShaderGallery.EditorTools
 
             var panel = subjectRoot.AddComponent<MaterialParameterPanel>();
             panel.targetMaterial = material;
-            panel.colorPropertyName = "_FresnelColor";
-            panel.colorValue = new Color(0.45f, 0.95f, 1f, 1f);
             panel.floatParameters = new[]
             {
-                new MaterialParameterPanel.FloatParameter { displayName = "扫描线强度", propertyName = "_ScanIntensity", min = 0f, max = 4f, value = 1.2f },
+                new MaterialParameterPanel.FloatParameter { displayName = "扫描线密度", propertyName = "_ScanDensity", min = 1f, max = 120f, value = 30f },
                 new MaterialParameterPanel.FloatParameter { displayName = "扫描线速度", propertyName = "_ScanSpeed", min = -20f, max = 20f, value = 3f },
+                new MaterialParameterPanel.FloatParameter { displayName = "扫描线强度", propertyName = "_ScanIntensity", min = 0f, max = 4f, value = 1.2f },
                 new MaterialParameterPanel.FloatParameter { displayName = "菲涅尔指数", propertyName = "_FresnelPower", min = 0.5f, max = 8f, value = 3f },
                 new MaterialParameterPanel.FloatParameter { displayName = "整体透明度", propertyName = "_Alpha", min = 0f, max = 1f, value = 0.8f },
+                new MaterialParameterPanel.FloatParameter { displayName = "噪声缩放", propertyName = "_NoiseScale", min = 0.1f, max = 40f, value = 8f },
                 new MaterialParameterPanel.FloatParameter { displayName = "噪声影响", propertyName = "_NoiseAmount", min = 0f, max = 1f, value = 0.35f },
                 new MaterialParameterPanel.FloatParameter { displayName = "闪烁强度", propertyName = "_FlickerAmount", min = 0f, max = 1f, value = 0.15f }
             };
+            panel.colorPropertyName = "_FresnelColor";
+            panel.colorValue = new Color(0.45f, 0.95f, 1f, 1f);
+            panel.showRuntimePanel = true;
 
             // ---- 相机 ----
             var camGo = new GameObject("Main Camera");
@@ -229,6 +232,7 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
 
 
 

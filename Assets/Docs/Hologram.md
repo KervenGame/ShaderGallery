@@ -53,6 +53,20 @@ Hologram.unity
 └── Main Camera               (CameraOrbitController)
 ```
 
+## 调参方式
+
+**方式一：编辑模式（Inspector）**
+选中 `HologramSubject`，在 `MaterialParameterPanel` 组件里拖动 `floatParameters` 各项的 `Value`，材质会立刻更新（已支持 Undo）。
+
+**方式二：运行时滑条面板**
+点 Play 后，左上角会自动生成一组滑条，拖动即时改变材质，无需手工搭 UI。
+若不需要，把 `showRuntimePanel` 取消勾选即可。
+
+**方式三：直接改材质资产**
+选中 `Assets/Materials/Hologram.mat`，Inspector 里的参数同样实时生效。
+
+> 注意：`MaterialParameterPanel` 组件上的值会在 `Start()` 时覆盖材质，所以不要在运行时同时手动改材质资产，否则会被面板值盖回去。
+
 ## 一键重建
 
 菜单 `ShaderGallery / 构建全息投影场景`，或命令行：
@@ -68,3 +82,4 @@ Unity.exe -batchmode -quit -projectPath <项目路径> `
 - 顶点扰动 + 三角面撕裂，强化"信号不稳"
 - 接入后处理 Bloom 让边缘更亮
 - 换成 ShaderGraph 版本作为教学对照
+
