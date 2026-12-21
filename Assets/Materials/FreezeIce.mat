@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FreezeIce
+  m_Shader: {fileID: 4800000, guid: 0c085de3f155c6043b7f8b72d2fce9d5, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _CrackStrength: 0.5
+    - _EdgeIntensity: 2.2
+    - _EdgeWidth: 0.06
+    - _FrozenMetallic: 0.1
+    - _FrozenSmoothness: 0.88
+    - _HeightMax: 2
+    - _HeightMin: 0.5
+    - _HeightWeight: 0.55
+    - _Metallic: 0.05
+    - _NoiseDetail: 0.7
+    - _NoiseScale: 4.5
+    - _PatternScale: 9
+    - _PatternStrength: 0.85
+    - _Progress: 0
+    - _RimIntensity: 0.9
+    - _RimPower: 2.4
+    - _ScrollSpeed: 0.08
+    - _Smoothness: 0.32
+    m_Colors:
+    - _BaseColor: {r: 0.42, g: 0.5, b: 0.62, a: 1}
+    - _CrackColor: {r: 0.08, g: 0.18, b: 0.32, a: 1}
+    - _EdgeColor: {r: 0.65, g: 0.94, b: 1, a: 1}
+    - _FrozenColor: {r: 0.35, g: 0.62, b: 0.9, a: 1}
+    - _RimColor: {r: 0.6, g: 0.9, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
