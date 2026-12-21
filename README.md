@@ -1,5 +1,9 @@
 # ShaderGallery
 
+![主展厅](Screenshots/Gallery_Preview.png)
+
+点击卡片进入对应效果，演示内按 ESC 返回展厅。
+
 | 全息投影 | 能量球 | 溶解 |
 | --- | --- | --- |
 | ![全息投影](Screenshots/Hologram_Preview.png) | ![能量球](Screenshots/EnergyOrb_Preview.png) | ![溶解](Screenshots/Dissolve_Preview.png) |
@@ -21,6 +25,7 @@
 
 | 效果 | 场景 | 核心技术 | 文档 |
 | --- | --- | --- | --- |
+| **主展厅 Gallery** | `Assets/Demo/Scenes/Gallery.unity` | 9 效果统一入口：卡片列表 + 大图预览 + 场景加载 + ESC 返回 | [Gallery.md](Assets/Docs/Gallery.md) |
 | 全息投影 Hologram | `Assets/Demo/Scenes/Hologram.unity` | 菲涅尔边缘光 + 扫描线 + 流动噪声 + 闪烁，叠加混合 | [Hologram.md](Assets/Docs/Hologram.md) |
 | 能量球 EnergyOrb | `Assets/Demo/Scenes/EnergyOrb.unity` | 双 Pass 加法混合、顶点正弦波、流动噪声、脉冲、Bloom | [EnergyOrb.md](Assets/Docs/EnergyOrb.md) |
 | 溶解 Dissolve | `Assets/Demo/Scenes/Dissolve.unity` | 双 Pass 裁剪（外壁 PBR + 烧穿内壁）、3D 值噪声 + 世界高度渐变、烧灼边缘 | [Dissolve.md](Assets/Docs/Dissolve.md) |
@@ -36,13 +41,15 @@
 ## 快速开始
 
 1. 用 Unity Hub 打开本仓库根目录（Unity 6000.0.46f1）
-2. 通过菜单 `ShaderGallery → 打开xx演示场景` 切换效果（首次打开工程会自动进入全息投影场景）
-3. 点 Play：左上角自动生成调参滑条；除屏幕后处理（固定机位）外，鼠标拖拽旋转视角、滚轮缩放
+2. 首次打开工程会自动进入**主展厅**；之后可通过菜单 `ShaderGallery → 打开主展厅` 进入
+3. 主展厅里点击卡片或按回车进入效果演示，演示内按 **ESC** 返回展厅
+4. 也可以直接用菜单 `ShaderGallery → 打开xx演示场景` 跳到某个效果
+5. 点 Play：左上角自动生成调参滑条；除屏幕后处理（固定机位）外，鼠标拖拽旋转视角、滚轮缩放
    - 溶解 / 冰冻石化：按空格立即重播；取消控制器 `autoPlay` 后可手动拖进度
    - 技能范围指示圈：自动充能并在充满时闪光，按空格立即重新充能
    - 卡通水面 / 流光材质 / 传送门：动画随 `_Time` 自动流动
    - 屏幕后处理：三种效果强度可独立调 0，组合观察
-4. 不点 Play 也可以选中场景主体物体，在 `MaterialParameterPanel` 中拖动数值实时预览
+6. 不点 Play 也可以选中场景主体物体，在 `MaterialParameterPanel` 中拖动数值实时预览
 
 ## 效果清单
 
@@ -83,12 +90,15 @@ ShaderGallery/
 │   ├── Materials/             # 效果材质与场景配色材质
 │   ├── Meshes/                # 程序化生成并缓存的网格
 │   ├── Textures/              # 程序化生成的贴图（流向图）
+│   ├── Resources/
+│   │   └── GalleryPreviews/   # 主展厅缩略图（构建脚本自动同步）
 │   ├── Demo/
-│   │   └── Scenes/            # 演示场景（9 个效果各一个）
+│   │   └── Scenes/            # 主展厅 + 9 个效果场景
 │   ├── Settings/              # URP 管线与 Volume 配置
 │   ├── Scripts/
 │   │   ├── CameraOrbit/       # 展台相机环绕控制
 │   │   ├── ParameterPanel/    # 运行时调参 UI
+│   │   ├── Gallery/           # 主展厅：目录、UI、导航、ESC 返回
 │   │   ├── Hologram/          # 各效果专属脚本
 │   │   ├── EnergyOrb/
 │   │   ├── Dissolve/
@@ -111,3 +121,9 @@ ShaderGallery/
 ## 参考
 
 - [林新发：Unity ShaderGraph 使用教程与各种特效案例](https://linxinfa.blog.csdn.net/article/details/108049048)
+
+
+
+
+
+

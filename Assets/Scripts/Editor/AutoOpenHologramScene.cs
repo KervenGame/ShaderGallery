@@ -8,13 +8,13 @@ namespace ShaderGallery.EditorTools
 {
     /// <summary>
     /// 打开工程时的场景入口。
-    /// 首次打开工程会进入全息投影场景（之后不再自动切换，避免打断你的工作）。
+    /// 首次打开工程会进入主展厅（之后不再自动切换，避免打断你的工作）。
     /// 想切到别的场景请用 ShaderGallery 菜单，或直接双击场景文件。
     /// </summary>
     [InitializeOnLoad]
     public static class AutoOpenHologramScene
     {
-        private const string DefaultScene = "Assets/Demo/Scenes/Hologram.unity";
+        private const string DefaultScene = "Assets/Demo/Scenes/Gallery.unity";
         private const string AutoOpenedKey = "ShaderGallery.AutoOpenedScene";
 
         static AutoOpenHologramScene()
@@ -49,8 +49,11 @@ namespace ShaderGallery.EditorTools
 
             EditorPrefs.SetBool(AutoOpenedKey, true);
             EditorSceneManager.OpenScene(DefaultScene, OpenSceneMode.Single);
-            Debug.Log("[AutoOpenHologramScene] 首次打开工程，已进入全息投影演示场景");
+            Debug.Log("[AutoOpenHologramScene] 首次打开工程，已进入主展厅");
         }
+
+        [MenuItem("ShaderGallery/打开主展厅", false, -10)]
+        public static void OpenGalleryFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/Gallery.unity");
 
         [MenuItem("ShaderGallery/打开全息投影演示场景", false, 0)]
         public static void OpenFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/Hologram.unity");
@@ -88,4 +91,7 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
+
+
 
