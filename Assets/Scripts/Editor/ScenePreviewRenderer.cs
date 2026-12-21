@@ -22,6 +22,26 @@ namespace ShaderGallery.EditorTools
         public static void RenderToonWater() =>
             Render("Assets/Demo/Scenes/ToonWater.unity", "ToonWater_Preview.png", "ToonWater");
 
+        /// <summary>屏幕后处理预览图。</summary>
+        public static void RenderScreenFX() =>
+            Render("Assets/Demo/Scenes/ScreenFX.unity", "ScreenFX_Preview.png", "ScreenFX");
+
+        /// <summary>技能范围指示圈预览图：停在充能 62% 的进度。</summary>
+        public static void RenderSkillRange() =>
+            Render("Assets/Demo/Scenes/SkillRange.unity", "SkillRange_Preview.png", "SkillRange", -1f, 0.62f);
+
+        /// <summary>流光材质预览图。</summary>
+        public static void RenderFlowMap() =>
+            Render("Assets/Demo/Scenes/FlowMap.unity", "FlowMap_Preview.png", "FlowMap");
+
+        /// <summary>传送门预览图。</summary>
+        public static void RenderPortal() =>
+            Render("Assets/Demo/Scenes/Portal.unity", "Portal_Preview.png", "Portal");
+
+        /// <summary>冰冻 / 石化预览图：停在渐变 55% 的进度。</summary>
+        public static void RenderFreeze() =>
+            Render("Assets/Demo/Scenes/Freeze.unity", "Freeze_Preview.png", "Freeze", -1f, -1f, 0.55f);
+
         /// <summary>渲染溶解过程的多个进度，拼成一张对照图。</summary>
         public static void RenderDissolveSequence()
         {
@@ -88,7 +108,7 @@ namespace ShaderGallery.EditorTools
             Debug.Log("[ScenePreviewRenderer] 溶解过程对照图已输出: " + outPath);
         }
 
-        private static void Render(string scenePath, string fileName, string label, float dissolveThreshold = -1f)
+        private static void Render(string scenePath, string fileName, string label, float dissolveThreshold = -1f, float skillFill = -1f, float freezeProgress = -1f)
         {
             EditorSceneManager.OpenScene(scenePath);
 
@@ -101,6 +121,28 @@ namespace ShaderGallery.EditorTools
                     controller.enabled = false;
                     controller.ApplyHeightBounds();
                     controller.SetThreshold(dissolveThreshold);
+                }
+            }
+
+            // 技能指示圈：停止自动充能，停在指定进度
+            if (skillFill >= 0f)
+            {
+                var controller = Object.FindAnyObjectByType<ShaderGallery.SkillRange.SkillRangeController>();
+                if (controller != null)
+                {
+                    controller.SetFill(skillFill);
+                }
+            }
+
+            // 冰冻 / 石化：停止自动播放，停在指定进度
+            if (freezeProgress >= 0f)
+            {
+                var controller = Object.FindAnyObjectByType<ShaderGallery.Freeze.FreezeController>();
+                if (controller != null)
+                {
+                    controller.enabled = false;
+                    controller.ApplyHeightBounds();
+                    controller.SetProgress(freezeProgress);
                 }
             }
 

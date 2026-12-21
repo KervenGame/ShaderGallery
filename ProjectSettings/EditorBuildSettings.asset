@@ -17,6 +17,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Demo/Scenes/ToonWater.unity
     guid: 611f0c88754e4f7458700301c1c1d43b
+  - enabled: 1
+    path: Assets/Demo/Scenes/ScreenFX.unity
+    guid: 0e6029280d57c27499092fd9ed404cf4
+  - enabled: 1
+    path: Assets/Demo/Scenes/SkillRange.unity
+    guid: b600280928f1f8b489752315d86bf388
+  - enabled: 1
+    path: Assets/Demo/Scenes/FlowMap.unity
+    guid: 32dd057970fb22f40b5cd99d84a63335
+  - enabled: 1
+    path: Assets/Demo/Scenes/Portal.unity
+    guid: d66c47fa2bb2f5d4885ee01914489a90
+  - enabled: 1
+    path: Assets/Demo/Scenes/Freeze.unity
+    guid: 059e46baf0918e441b018a704db348a5
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

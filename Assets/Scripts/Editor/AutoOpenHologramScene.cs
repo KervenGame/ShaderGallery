@@ -64,6 +64,21 @@ namespace ShaderGallery.EditorTools
         [MenuItem("ShaderGallery/打开卡通水面演示场景", false, 3)]
         public static void OpenToonWaterFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/ToonWater.unity");
 
+        [MenuItem("ShaderGallery/打开屏幕后处理演示场景", false, 4)]
+        public static void OpenScreenFXFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/ScreenFX.unity");
+
+        [MenuItem("ShaderGallery/打开技能范围指示圈演示场景", false, 5)]
+        public static void OpenSkillRangeFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/SkillRange.unity");
+
+        [MenuItem("ShaderGallery/打开流光材质演示场景", false, 6)]
+        public static void OpenFlowMapFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/FlowMap.unity");
+
+        [MenuItem("ShaderGallery/打开传送门演示场景", false, 7)]
+        public static void OpenPortalFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/Portal.unity");
+
+        [MenuItem("ShaderGallery/打开冰冻石化演示场景", false, 8)]
+        public static void OpenFreezeFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/Freeze.unity");
+
         private static void OpenSceneSafe(string path)
         {
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
