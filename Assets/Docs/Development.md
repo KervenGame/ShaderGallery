@@ -2,9 +2,9 @@
 
 ## 环境要求
 
-- Unity 2022.3 LTS 或更高
-- Universal Render Pipeline (URP) 包
-- ShaderGraph 包（随 URP 自动依赖）
+- Unity 6000.0.46f1（Unity 6 LTS）
+- Universal Render Pipeline (URP) 17.0.1
+- 手写 HLSL（URP ShaderLab + HLSL）
 
 ## 打开项目
 
@@ -14,17 +14,17 @@
 
 ## 新增一个特效的流程
 
-1. 在 `Assets/Shaders/` 下新建 ShaderGraph（命名与效果一致，如 `Hologram.shadergraph`）
+1. 在 `Assets/Shaders/` 下新建手写 HLSL Shader（命名与效果一致，如 `Hologram.shader`）
 2. 在 `Assets/Materials/` 下创建对应材质（如 `Hologram.mat`）
-3. 在 `Assets/Docs/` 下写实现规划文档（参考已有的四个示例）
-4. 在 `Assets/Demo/Scenes/` 下搭建展示场景
-5. 挂载 `MaterialParameterPanel` 暴露可调参数
-6. 挂载 `CameraOrbitController` 提供环绕查看
-7. 录制 GIF 放入 `Screenshots/`，更新 README
+3. 在 `Assets/Docs/` 下写实现文档（效果目标、核心技术点、参数表、踩坑记录）
+4. 在 `Assets/Scripts/Editor/` 下写场景构建器（参考 `HologramSceneBuilder.cs`），一键生成展示场景
+5. 在 `Assets/Demo/Scenes/` 下生成展示场景，挂载 `MaterialParameterPanel` 暴露可调参数
+6. 挂载 `CameraOrbitController` 提供环绕查看，并在 `AutoOpenHologramScene` 添加打开菜单
+7. 在 `ScenePreviewRenderer` 添加预览渲染入口，输出 `Screenshots/<效果>_Preview.png`，更新 README
 
 ## 命名规范
 
-- Shader：`PascalCase.shadergraph`
+- Shader：`PascalCase.shader`
 - 材质：`PascalCase.mat`
 - 文档：`PascalCase.md`
 - 场景：`PascalCase.unity`
