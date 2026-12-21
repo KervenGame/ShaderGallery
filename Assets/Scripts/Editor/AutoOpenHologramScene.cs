@@ -58,6 +58,9 @@ namespace ShaderGallery.EditorTools
         [MenuItem("ShaderGallery/打开能量球演示场景", false, 1)]
         public static void OpenEnergyOrbFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/EnergyOrb.unity");
 
+        [MenuItem("ShaderGallery/打开溶解演示场景", false, 2)]
+        public static void OpenDissolveFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/Dissolve.unity");
+
         private static void OpenSceneSafe(string path)
         {
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
@@ -67,3 +70,4 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+

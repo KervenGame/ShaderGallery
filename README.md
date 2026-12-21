@@ -1,8 +1,8 @@
 # ShaderGallery
 
-| 全息投影 | 能量球 |
-| --- | --- |
-| ![全息投影](Screenshots/Hologram_Preview.png) | ![能量球](Screenshots/EnergyOrb_Preview.png) |
+| 全息投影 | 能量球 | 溶解 |
+| --- | --- | --- |
+| ![全息投影](Screenshots/Hologram_Preview.png) | ![能量球](Screenshots/EnergyOrb_Preview.png) | ![溶解](Screenshots/Dissolve_Preview.png) |
 
 基于 Unity URP + ShaderGraph 的可交互式特效展示库。每个效果做成独立展台，支持运行时调参，并附带实现原理说明。
 
@@ -35,7 +35,7 @@ ShaderGallery/
 ### 第一阶段 · 基础
 - [x] 全息投影（Hologram）
 - [x] 能量球 / Loading 水球
-- [ ] 溶解效果（Dissolve）
+- [x] 溶解效果（Dissolve）
 - [ ] 卡通水面
 
 ### 第二阶段 · 进阶
@@ -68,6 +68,7 @@ ShaderGallery/
 ## 参考
 
 - [林新发：Unity ShaderGraph 使用教程与各种特效案例](https://linxinfa.blog.csdn.net/article/details/108049048)
+
 
 
 

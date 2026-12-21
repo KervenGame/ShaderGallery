@@ -83,78 +83,6 @@ namespace ShaderGallery.EditorTools
             return material;
         }
 
-        private const string SphereMeshPath = "Assets/Meshes/HighPolySphere.asset";
-
-        /// <summary>
-        /// 生成一张高精度球体网格并缓存为资源。
-        /// 顶点波动需要足够的顶点密度，Unity 自带的 Sphere 面数太少，会显得棱角明显。
-        /// </summary>
-        private static Mesh GetHighPolySphereMesh(int longitude, int latitude)
-        {
-            var cached = AssetDatabase.LoadAssetAtPath<Mesh>(SphereMeshPath);
-            if (cached != null)
-            {
-                return cached;
-            }
-
-            Directory.CreateDirectory(Path.GetDirectoryName(SphereMeshPath));
-
-            var vertices = new System.Collections.Generic.List<Vector3>();
-            var normals = new System.Collections.Generic.List<Vector3>();
-            var uvs = new System.Collections.Generic.List<Vector2>();
-            var triangles = new System.Collections.Generic.List<int>();
-
-            for (int lat = 0; lat <= latitude; lat++)
-            {
-                float v = (float)lat / latitude;
-                float phi = v * Mathf.PI;
-
-                for (int lon = 0; lon <= longitude; lon++)
-                {
-                    float u = (float)lon / longitude;
-                    float theta = u * Mathf.PI * 2f;
-
-                    var n = new Vector3(
-                        Mathf.Sin(phi) * Mathf.Cos(theta),
-                        Mathf.Cos(phi),
-                        Mathf.Sin(phi) * Mathf.Sin(theta));
-
-                    vertices.Add(n * 0.5f);
-                    normals.Add(n);
-                    uvs.Add(new Vector2(u, 1f - v));
-                }
-            }
-
-            int row = longitude + 1;
-            for (int lat = 0; lat < latitude; lat++)
-            {
-                for (int lon = 0; lon < longitude; lon++)
-                {
-                    int a = lat * row + lon;
-                    int b = a + row;
-
-                    triangles.Add(a);
-                    triangles.Add(b);
-                    triangles.Add(a + 1);
-
-                    triangles.Add(a + 1);
-                    triangles.Add(b);
-                    triangles.Add(b + 1);
-                }
-            }
-
-            var mesh = new Mesh { name = "HighPolySphere" };
-            mesh.SetVertices(vertices);
-            mesh.SetNormals(normals);
-            mesh.SetUVs(0, uvs);
-            mesh.SetTriangles(triangles, 0);
-            mesh.RecalculateBounds();
-            mesh.UploadMeshData(false);
-
-            AssetDatabase.CreateAsset(mesh, SphereMeshPath);
-            return mesh;
-        }
-
         /// <summary>创建全局 Volume，开启 Bloom 让能量球边缘发光。</summary>
         private static void BuildBloomVolume()
         {
@@ -224,7 +152,7 @@ namespace ShaderGallery.EditorTools
                 typeof(MeshFilter), typeof(MeshRenderer));
             orb.transform.SetParent(orbRoot.transform, false);
             orb.transform.localScale = Vector3.one * 1.1f;
-            orb.GetComponent<MeshFilter>().sharedMesh = GetHighPolySphereMesh(96, 64);
+            orb.GetComponent<MeshFilter>().sharedMesh = MeshFactory.GetHighPolySphere(96, 64);
             orb.GetComponent<Renderer>().sharedMaterial = material;
 
             // 注意：不再额外套一层球壳。材质本身用「背面 + 正面」双 Pass 的加法混合
@@ -343,6 +271,7 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
 
 
 
