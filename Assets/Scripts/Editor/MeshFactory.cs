@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace ShaderGallery.EditorTools
 {
@@ -146,6 +147,75 @@ namespace ShaderGallery.EditorTools
             mesh.UploadMeshData(false);
 
             AssetDatabase.CreateAsset(mesh, TorusMeshPath);
+            return mesh;
+        }
+
+        private const string WaterPlaneMeshPath = "Assets/Meshes/WaterPlane.asset";
+
+        /// <summary>
+        /// 卡通水面网格：中心密、四周疏的变形网格（边长 size，XZ 平面）。
+        /// 近处顶点足够密才能看清顶点波浪，远处稀疏一些节省面数。
+        /// </summary>
+        public static Mesh GetWaterPlane(float size = 160f, int segments = 320, float warp = 1.8f)
+        {
+            var cached = AssetDatabase.LoadAssetAtPath<Mesh>(WaterPlaneMeshPath);
+            if (cached != null)
+            {
+                return cached;
+            }
+
+            Directory.CreateDirectory(Path.GetDirectoryName(WaterPlaneMeshPath));
+
+            var vertices = new List<Vector3>();
+            var normals = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var triangles = new List<int>();
+
+            int row = segments + 1;
+            for (int z = 0; z <= segments; z++)
+            {
+                float v = (float)z / segments * 2f - 1f;
+                float pz = Mathf.Sign(v) * Mathf.Pow(Mathf.Abs(v), warp) * (size * 0.5f);
+
+                for (int x = 0; x <= segments; x++)
+                {
+                    float u = (float)x / segments * 2f - 1f;
+                    float px = Mathf.Sign(u) * Mathf.Pow(Mathf.Abs(u), warp) * (size * 0.5f);
+
+                    vertices.Add(new Vector3(px, 0f, pz));
+                    normals.Add(Vector3.up);
+                    uvs.Add(new Vector2((float)x / segments, (float)z / segments));
+                }
+            }
+
+            for (int z = 0; z < segments; z++)
+            {
+                for (int x = 0; x < segments; x++)
+                {
+                    int a = z * row + x;
+                    int b = a + row;
+
+                    // 面朝上（+Y）
+                    triangles.Add(a);
+                    triangles.Add(b);
+                    triangles.Add(a + 1);
+
+                    triangles.Add(a + 1);
+                    triangles.Add(b);
+                    triangles.Add(b + 1);
+                }
+            }
+
+            // 顶点数超过 65535（321×321），必须用 32 位索引，否则远处三角形索引会回绕、水面缺块
+            var mesh = new Mesh { name = "WaterPlane", indexFormat = IndexFormat.UInt32 };
+            mesh.SetVertices(vertices);
+            mesh.SetNormals(normals);
+            mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateBounds();
+            mesh.UploadMeshData(false);
+
+            AssetDatabase.CreateAsset(mesh, WaterPlaneMeshPath);
             return mesh;
         }
     }

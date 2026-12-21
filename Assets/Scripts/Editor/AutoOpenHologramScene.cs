@@ -61,6 +61,9 @@ namespace ShaderGallery.EditorTools
         [MenuItem("ShaderGallery/打开溶解演示场景", false, 2)]
         public static void OpenDissolveFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/Dissolve.unity");
 
+        [MenuItem("ShaderGallery/打开卡通水面演示场景", false, 3)]
+        public static void OpenToonWaterFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/ToonWater.unity");
+
         private static void OpenSceneSafe(string path)
         {
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())

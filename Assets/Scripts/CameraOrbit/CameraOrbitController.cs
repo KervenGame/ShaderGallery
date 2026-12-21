@@ -20,9 +20,13 @@ namespace ShaderGallery.CameraOrbit
         public float minDistance = 2f;
         public float maxDistance = 10f;
 
+        [Header("初始角度")]
+        [Tooltip("运行时进入场景时的俯视角（度）")]
+        public float initialPitch = 15f;
+
         private float _distance;
         private float _yaw;
-        private float _pitch = 15f;
+        private float _pitch;
 
         private void Start()
         {
@@ -33,6 +37,7 @@ namespace ShaderGallery.CameraOrbit
                 return;
             }
 
+            _pitch = initialPitch;
             _distance = Vector3.Distance(transform.position, target.position);
             UpdateTransform();
         }

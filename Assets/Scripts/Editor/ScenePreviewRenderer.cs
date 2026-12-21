@@ -18,6 +18,10 @@ namespace ShaderGallery.EditorTools
         public static void RenderDissolve() =>
             Render("Assets/Demo/Scenes/Dissolve.unity", "Dissolve_Preview.png", "Dissolve", 0.5f);
 
+        /// <summary>卡通水面预览图。</summary>
+        public static void RenderToonWater() =>
+            Render("Assets/Demo/Scenes/ToonWater.unity", "ToonWater_Preview.png", "ToonWater");
+
         /// <summary>渲染溶解过程的多个进度，拼成一张对照图。</summary>
         public static void RenderDissolveSequence()
         {
