@@ -1,8 +1,16 @@
 # ShaderGallery
 
+![Unity](https://img.shields.io/badge/Unity-6000.0.46f1-black?logo=unity&logoColor=white)
+![URP](https://img.shields.io/badge/URP-17.0.1-2f6feb)
+![License](https://img.shields.io/badge/License-MIT-green)
+
 ![主展厅](Screenshots/Gallery_Preview.png)
 
 点击卡片进入对应效果，演示内按 ESC 返回展厅。
+
+![效果演示](Screenshots/ShaderGallery_Demo.gif)
+
+*13 个效果循环演示（32 秒 GIF）*
 
 | 全息投影 | 能量球 | 溶解 |
 | --- | --- | --- |
@@ -126,8 +134,12 @@ ShaderGallery/
 
 - 第 1-2 周：搭项目骨架 + 完成第一阶段 4 个效果（已完成）
 - 第 3-6 周：第二阶段 5 个效果（已完成）
-- 第 7-10 周：第三阶段 + 主展厅整合 + README 打磨
-- 第 11 周：录 GIF、写博客、开源发布
+- 第 7-10 周：第三阶段 + 主展厅整合 + README 打磨（已完成）
+- 第 11 周：录 GIF（已完成）、写博客、开源发布
+
+## 开源协议
+
+本项目基于 [MIT License](LICENSE) 开源，可自由用于学习、修改与商业项目。
 
 ## 参考
 

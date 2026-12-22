@@ -22,6 +22,17 @@
 6. 挂载 `CameraOrbitController` 提供环绕查看，并在 `AutoOpenHologramScene` 添加打开菜单
 7. 在 `ScenePreviewRenderer` 添加预览渲染入口，输出 `Screenshots/<效果>_Preview.png`，更新 README
 
+## 重新生成演示 GIF
+
+1. 菜单 `ShaderGallery → 渲染 GIF 帧序列`（或命令行 `-executeMethod ShaderGallery.EditorTools.GifFrameRenderer.RenderAll`），逐帧输出到 `Logs/gif_frames/<效果名>/`
+2. 把各效果帧按 README 顺序拼成连续序列后，用 ffmpeg 合成：
+
+```bash
+ffmpeg -framerate 12 -i seq_%04d.png \
+  -vf "split[s0][s1];[s0]palettegen=max_colors=200:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" \
+  -loop 0 Screenshots/ShaderGallery_Demo.gif
+```
+
 ## 命名规范
 
 - Shader：`PascalCase.shader`
