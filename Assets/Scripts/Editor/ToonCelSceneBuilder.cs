@@ -195,13 +195,13 @@ namespace ShaderGallery.EditorTools
                 new Color(0.72f, 0.95f, 0.46f), new Color(0.16f, 0.34f, 0.16f));
 
             var propCube = AddPart(null, "PropCube", PrimitiveType.Cube, cubeMat,
-                new Vector3(3.3f, 1.0f, 0.9f), new Vector3(1.6f, 1.6f, 1.6f), new Vector3(0f, 28f, 0f));
+                new Vector3(2.85f, 1.0f, 0.9f), new Vector3(1.6f, 1.6f, 1.6f), new Vector3(0f, 28f, 0f));
             var cubeSpin = propCube.AddComponent<ShaderGallery.ToonCel.ToonCelTurntable>();
             cubeSpin.spinSpeed = 20f;
             cubeSpin.breatheAmount = 0f;
 
             var propSphere = AddPart(null, "PropSphere", PrimitiveType.Sphere, sphereMat,
-                new Vector3(-3.3f, 1.15f, 0.9f), Vector3.one * 2.1f, Vector3.zero);
+                new Vector3(-2.85f, 1.15f, 0.9f), Vector3.one * 2.1f, Vector3.zero);
             propSphere.GetComponent<MeshFilter>().sharedMesh = MeshFactory.GetHighPolySphere();
             var sphereSpin = propSphere.AddComponent<ShaderGallery.ToonCel.ToonCelTurntable>();
             sphereSpin.spinSpeed = -24f;
@@ -227,8 +227,8 @@ namespace ShaderGallery.EditorTools
             cam.fieldOfView = 42f;
             cam.nearClipPlane = 0.1f;
             cam.farClipPlane = 100f;
-            camGo.transform.position = new Vector3(0f, 3.0f, -9.5f);
-            camGo.transform.LookAt(new Vector3(0f, 1.6f, 0.6f));
+            camGo.transform.position = new Vector3(0f, 2.7f, -8.6f);
+            camGo.transform.LookAt(new Vector3(0f, 1.55f, 0.6f));
             camGo.AddComponent<AudioListener>();
 
             var target = new GameObject("CameraTarget");
@@ -238,7 +238,7 @@ namespace ShaderGallery.EditorTools
             orbit.target = target.transform;
             orbit.rotationSpeed = 70f;
             orbit.zoomSpeed = 6f;
-            orbit.minDistance = 5f;
+            orbit.minDistance = 4.5f;
             orbit.maxDistance = 16f;
             orbit.initialPitch = 9f;
 
@@ -417,6 +417,7 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
 
 
 
