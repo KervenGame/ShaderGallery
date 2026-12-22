@@ -29,7 +29,7 @@
 ## 核心技术点
 
 1. **采样时机**：材质 `Queue = Transparent`，URP 在渲染不透明物体后才拷贝 `_CameraOpaqueTexture`，所以透明物体采样到的是"自己身后的完整画面"，不会采到自己
-2. **折射方向 → 屏幕 UV**：顶点阶段用 `ComputeScreenPos` 得到当前像素的屏幕坐标；片元阶段把 `positionWS + refractDir * 厚度距离` 用 `TransformWorldToHClip` 重新投影。两个函数在 RenderTexture 下的 Y 翻转规则一致（都遵循 `_ProjectionParams.x`），直接对齐
+2. **折射方向 → 屏幕 UV**：没有用"屏幕坐标 + 二维偏移"，而是把 `positionWS + refractDir * 厚度距离` 这个**三维采样点**用 `TransformWorldToHClip` 重新投影成 `ndc`，再手动换算成 UV（Y 轴乘 `_ProjectionParams.x`，与 `ComputeScreenPos` 的翻转规则一致）。这样得到的偏移天然带透视，玻璃中心和边缘的弯折强度不相等，更像真实玻璃
 3. **厚度按物体尺寸缩放**：取世界矩阵三个基向量的长度作为物体大小，`_Thickness` 是相对值——同一个材质放在 3 米球和 0.3 米方块上，折射偏移都合适
 4. **色散**：`iorR = IOR * (1 - d)`、`iorB = IOR * (1 + d)`，三个方向分别采样一次，取各自的通道合成。`_Dispersion` 为 0 时三次采样位置完全重合，没有额外开销之外的副作用
 5. **全反射保护**：`refract()` 在全反射时返回 0 向量，`RefractSafe` 检测长度退化回入射方向，避免 UV 变成 `(0,0)` 导致整块变成同一个像素颜色
@@ -103,7 +103,7 @@ Unity.exe -batchmode -quit -projectPath <项目路径> `
 ## 踩过的坑
 
 1. **直接用屏幕 UV 采样会"贴"在玻璃上不动** — 初版用 `screenPos.xy / screenPos.w` 直接采样，结果看到的是玻璃正后方的像素，玻璃一动画面就跟着动，完全没有折射感。改成沿折射方向步进一个**世界空间厚度**再反投影，才有"看到物体内部被弯折的背景"的效果；厚度必须按物体尺寸缩放，否则大球上偏移过大、小方块上几乎看不出来。
-2. **RenderTexture 下折射和屏幕坐标对不齐** — `ComputeScreenPos` 会按 `_ProjectionParams.x` 翻转 Y（渲染到 RT 时为 -1），如果手写 `ndc.y * 0.5 + 0.5` 不乘这个符号，采样位置会上下镜像。两者统一使用同一套翻转后，编辑器、Game 视图、离线预览图三者一致。
+2. **RenderTexture 下折射位置上下颠倒** — `TransformWorldToHClip` 得到的 NDC 是标准数学方向的 Y 向上，而屏幕 UV 在 D3D 的 RT 里是 Y 向下。手写 `ndc.y * 0.5 + 0.5` 不乘 `_ProjectionParams.x` 时，编辑器里看着正常、导出预览图却上下镜像。乘上这个符号后，Game 视图与离线预览图一致（本项目的预览渲染走 RenderTexture，正是这个坑暴露出来的地方）。
 3. **全反射时整块玻璃变成纯色** — `refract()` 在超过临界角时返回 `(0,0,0)`，UV 直接落到左下角，整块区域都是一个像素。加 `RefractSafe` 退化回入射方向后才恢复正常。
 4. **色散按 UV 偏移做会脏** — 初版把色散写成三个 UV 偏移量，钻石边缘出现彩色噪点而不是彩边。改成三个 **IOR** 分别走一次完整折射计算，物理上更合理，彩边也干净。
 5. **磨砂 + 色散采样次数爆炸** — 三个通道各做 5 抽头 = 15 次采样，边缘更是每个通道模糊都重新走一遍折射。把"清晰采样"和"模糊"分层缓存、并在 `_Roughness` 接近 0 时直接跳过模糊后，1080p 下性能可接受。
@@ -123,3 +123,4 @@ Unity.exe -batchmode -quit -projectPath <项目路径> `
 - 加厚度纹理（thickness map）替代"世界尺寸 × 常数"，让空心物体边缘更像真实玻璃
 - 沿折射方向做屏幕空间光线步进，找到真正的背景交点而不是固定厚度
 - 用 `_CameraDepthTexture` 做背景遮挡判断，避免折射采样到玻璃前方的物体
+

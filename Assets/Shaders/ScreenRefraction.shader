@@ -85,8 +85,7 @@ Shader "ShaderGallery/ScreenRefraction"
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
                 float3 normalWS   : TEXCOORD1;
-                float4 screenPos  : TEXCOORD2;
-                float  fogCoord   : TEXCOORD3;
+                float  fogCoord   : TEXCOORD2;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -128,14 +127,13 @@ Shader "ShaderGallery/ScreenRefraction"
                 output.positionCS = posInputs.positionCS;
                 output.positionWS = posInputs.positionWS;
                 output.normalWS = nrmInputs.normalWS;
-                output.screenPos = ComputeScreenPos(posInputs.positionCS);
                 output.fogCoord = ComputeFogFactor(posInputs.positionCS.z);
                 return output;
             }
 
             // 世界坐标 → 屏幕 UV。
             // 渲染到 RenderTexture 时投影矩阵会翻转 Y（_ProjectionParams.x < 0），
-            // 这里与 ComputeScreenPos 使用相同的翻转规则，保证两者可以相减得到偏移量
+            // 与 ComputeScreenPos 的翻转规则一致，保证"表面点"和"折射后采样点"能正确对齐
             float2 WorldToScreenUV(float3 positionWS)
             {
                 float4 cs = TransformWorldToHClip(positionWS);
@@ -248,3 +246,5 @@ Shader "ShaderGallery/ScreenRefraction"
 
     FallBack Off
 }
+
+
