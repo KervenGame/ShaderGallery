@@ -11,6 +11,8 @@
 | ![卡通水面](Screenshots/ToonWater_Preview.png) | ![屏幕后处理](Screenshots/ScreenFX_Preview.png) | ![技能范围指示圈](Screenshots/SkillRange_Preview.png) |
 | **流光材质** | **传送门** | **冰冻 / 石化** |
 | ![流光材质](Screenshots/FlowMap_Preview.png) | ![传送门](Screenshots/Portal_Preview.png) | ![冰冻 / 石化](Screenshots/Freeze_Preview.png) |
+| **体积光** | | |
+| ![体积光](Screenshots/VolumetricLight_Preview.png) | | |
 
 基于 Unity URP 的手写 HLSL 特效展示库。每个效果做成独立展台，支持编辑模式与运行时实时调参，并附带实现原理文档、踩坑记录和一键重建脚本。
 
@@ -35,6 +37,7 @@
 | 流光材质 FlowMap | `Assets/Demo/Scenes/FlowMap.unity` | 流向图 RG 编码方向 + 双相位流动采样 + ridged 噪声亮丝 + Bloom | [FlowMap.md](Assets/Docs/FlowMap.md) |
 | 传送门 Portal | `Assets/Demo/Scenes/Portal.unity` | 极坐标漩涡噪声 + 螺旋臂 + 中心亮核 + 脉冲光环，环形石阵 + 紫色点光 + Bloom | [Portal.md](Assets/Docs/Portal.md) |
 | 冰冻 / 石化 Freeze | `Assets/Demo/Scenes/Freeze.unity` | PBR 混合：3D 噪声 + 世界高度推进、3D Voronoi 结晶面 / 裂纹、菲涅尔边缘光、前沿发光 | [Freeze.md](Assets/Docs/Freeze.md) |
+| 体积光 VolumetricLight | `Assets/Demo/Scenes/VolumetricLight.unity` | 全屏光线步进：深度重建 + 主光阴影采样、Henyey-Greenstein 相位、高通去雾 | [VolumetricLight.md](Assets/Docs/VolumetricLight.md) |
 
 每个效果在 `Assets/Shaders/` 下有同名 `.shader`，在 `Assets/Materials/` 下有同名 `.mat`，实现细节与完整参数表见各自文档。
 
@@ -67,7 +70,7 @@
 - [x] 冰冻 / 石化渐变材质（Freeze）
 
 ### 第三阶段 · 高级
-- [ ] 体积光 / God Rays
+- [x] 体积光 / God Rays（VolumetricLight）
 - [ ] 屏幕空间折射
 - [ ] 描边 + 卡渲风格化渲染
 - [ ] 自定义光照模型
@@ -121,6 +124,7 @@ ShaderGallery/
 ## 参考
 
 - [林新发：Unity ShaderGraph 使用教程与各种特效案例](https://linxinfa.blog.csdn.net/article/details/108049048)
+
 
 
 

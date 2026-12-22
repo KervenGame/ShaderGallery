@@ -101,7 +101,17 @@ namespace ShaderGallery.Gallery
                 Thumbnail = "GalleryPreviews/Freeze_Preview",
                 Tags = "3D 噪声 · Voronoi 结晶 · 前沿发光",
                 Description = "PBR 材质混合：结晶面 / 裂纹纹理从下往上推进，前沿发光。"
+            },
+            new Entry
+            {
+                DisplayName = "体积光",
+                EnglishName = "Volumetric Light",
+                SceneName = "VolumetricLight",
+                Thumbnail = "GalleryPreviews/VolumetricLight_Preview",
+                Tags = "光线步进 · 阴影采样 · 前向散射",
+                Description = "沿视线步进采样主光阴影，配合 Henyey-Greenstein 相位函数，形成体积光柱。"
             }
         };
     }
 }
+

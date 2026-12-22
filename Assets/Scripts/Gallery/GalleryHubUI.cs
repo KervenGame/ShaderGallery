@@ -96,7 +96,8 @@ namespace ShaderGallery.Gallery
             SetRect(header.rectTransform, Left, -52f, 600f, 56f);
 
             var subtitle = CreateText(root, "Subtitle", 20, TextAnchor.MiddleLeft, TextMuted, FontStyle.Normal);
-            subtitle.text = "URP 手写 HLSL 特效集  ·  9 个效果  ·  点击卡片或按回车进入，演示内按 ESC 返回";
+            subtitle.text = "URP 手写 HLSL 特效集  ·  " + GalleryCatalog.Entries.Length +
+                            " 个效果  ·  点击卡片或按回车进入，演示内按 ESC 返回";
             SetRect(subtitle.rectTransform, Left, -96f, 1100f, 28f);
 
             BuildSidebar(root);
@@ -458,4 +459,5 @@ namespace ShaderGallery.Gallery
         public void OnPointerExit(PointerEventData eventData) => _hub.Hover(_index, false);
     }
 }
+
 

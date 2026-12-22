@@ -21,7 +21,14 @@ namespace ShaderGallery.EditorTools
         public static void BuildAll()
         {
             SyncThumbnails();
-            BuildScene();
+
+            // 展厅场景一旦存在就不再重建：UI 是运行时生成的，
+            // 改效果列表不需要动场景，重建只会产生无意义的 fileID churn
+            if (!File.Exists(ScenePath))
+            {
+                BuildScene();
+            }
+
             AttachReturnComponents();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
@@ -194,28 +201,47 @@ namespace ShaderGallery.EditorTools
 
                 var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
 
-                // 先清掉历史遗留的 GalleryReturn 节点（早前把组件写在 GalleryNavigator.cs 里，
-                // Unity 无法解析同文件第二个类，场景里留下的是失效引用）
-                var stale = new System.Collections.Generic.List<GameObject>();
+                // 检查是否已有可用的返回组件；有就不动，避免每次构建都改动场景文件
+                bool alreadyValid = false;
+                var staleObjects = new System.Collections.Generic.List<GameObject>();
+
                 foreach (var go in scene.GetRootGameObjects())
                 {
-                    if (go.name == "GalleryReturn")
+                    if (go.name != "GalleryReturn")
                     {
-                        stale.Add(go);
+                        continue;
+                    }
+
+                    // 组件能取到说明脚本引用是有效的；取不到说明是早前留下的失效引用
+                    if (go.GetComponent<GalleryReturnOnEsc>() != null)
+                    {
+                        alreadyValid = true;
+                    }
+                    else
+                    {
+                        staleObjects.Add(go);
                     }
                 }
 
-                foreach (var go in stale)
+                if (alreadyValid && staleObjects.Count == 0)
+                {
+                    continue;
+                }
+
+                foreach (var go in staleObjects)
                 {
                     Object.DestroyImmediate(go);
                 }
 
-                var holder = new GameObject("GalleryReturn");
-                holder.AddComponent<GalleryReturnOnEsc>();
+                if (!alreadyValid)
+                {
+                    var holder = new GameObject("GalleryReturn");
+                    holder.AddComponent<GalleryReturnOnEsc>();
+                }
 
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene, path);
-                Debug.Log("[GalleryHubBuilder] 已给 " + entry.EnglishName + " 场景挂上 ESC 返回组件");
+                Debug.Log("[GalleryHubBuilder] 已修复 " + entry.EnglishName + " 场景的 ESC 返回组件");
             }
 
             // 回到展厅场景，避免停留在最后一个效果场景
@@ -230,4 +256,6 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
+
 

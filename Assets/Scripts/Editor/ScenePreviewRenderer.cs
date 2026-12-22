@@ -42,6 +42,10 @@ namespace ShaderGallery.EditorTools
         public static void RenderFreeze() =>
             Render("Assets/Demo/Scenes/Freeze.unity", "Freeze_Preview.png", "Freeze", -1f, -1f, 0.55f);
 
+        /// <summary>体积光预览图。</summary>
+        public static void RenderVolumetricLight() =>
+            Render("Assets/Demo/Scenes/VolumetricLight.unity", "VolumetricLight_Preview.png", "VolumetricLight");
+
         /// <summary>渲染溶解过程的多个进度，拼成一张对照图。</summary>
         public static void RenderDissolveSequence()
         {
@@ -186,6 +190,7 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
 
 
 
