@@ -38,7 +38,7 @@ Shader "ShaderGallery/EnergyOrb"
             "IgnoreProjector" = "True"
         }
 
-        // ---------- 内层：背面，体积内芯 ----------
+        // ---------- 内层：体积内芯（画朝向相机的近侧表面，叠加出中心亮核）----------
         Pass
         {
             Name "OrbInner"
@@ -46,7 +46,7 @@ Shader "ShaderGallery/EnergyOrb"
 
             Blend SrcAlpha One
             ZWrite Off
-            Cull Front
+            Cull Back
 
             HLSLPROGRAM
             #pragma vertex vert
@@ -135,7 +135,7 @@ Shader "ShaderGallery/EnergyOrb"
             ENDHLSL
         }
 
-        // ---------- 外层：正面，边缘光 ----------
+        // ---------- 外层：远端表面，边缘光 ----------
         Pass
         {
             Name "OrbOuter"
@@ -143,7 +143,7 @@ Shader "ShaderGallery/EnergyOrb"
 
             Blend SrcAlpha One
             ZWrite Off
-            Cull Back
+            Cull Front
 
             HLSLPROGRAM
             #pragma vertex vert
@@ -236,5 +236,6 @@ Shader "ShaderGallery/EnergyOrb"
 
     FallBack Off
 }
+
 
 

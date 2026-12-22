@@ -50,6 +50,10 @@ namespace ShaderGallery.EditorTools
         public static void RenderScreenRefraction() =>
             Render("Assets/Demo/Scenes/ScreenRefraction.unity", "ScreenRefraction_Preview.png", "ScreenRefraction");
 
+        /// <summary>描边 + 卡渲预览图。</summary>
+        public static void RenderToonCel() =>
+            Render("Assets/Demo/Scenes/ToonCel.unity", "ToonCel_Preview.png", "ToonCel");
+
         /// <summary>渲染溶解过程的多个进度，拼成一张对照图。</summary>
         public static void RenderDissolveSequence()
         {
@@ -194,6 +198,7 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
 
 
 

@@ -88,6 +88,9 @@ namespace ShaderGallery.EditorTools
         [MenuItem("ShaderGallery/打开屏幕空间折射演示场景", false, 10)]
         public static void OpenScreenRefractionFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/ScreenRefraction.unity");
 
+        [MenuItem("ShaderGallery/打开描边卡渲演示场景", false, 11)]
+        public static void OpenToonCelFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/ToonCel.unity");
+
         private static void OpenSceneSafe(string path)
         {
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
@@ -97,6 +100,7 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
 
 
 

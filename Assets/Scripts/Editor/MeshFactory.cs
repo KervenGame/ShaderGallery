@@ -59,13 +59,15 @@ namespace ShaderGallery.EditorTools
                     int a = lat * row + lon;
                     int b = a + row;
 
+                    // 绕序必须与顶点法线同向（逆时针为正面），否则 Cull Back 会剔掉外表面，
+                    // 反向外扩描边也会把整颗球涂成描边色
                     triangles.Add(a);
-                    triangles.Add(b);
                     triangles.Add(a + 1);
+                    triangles.Add(b);
 
                     triangles.Add(a + 1);
-                    triangles.Add(b);
                     triangles.Add(b + 1);
+                    triangles.Add(b);
                 }
             }
 
@@ -196,13 +198,15 @@ namespace ShaderGallery.EditorTools
                     int b = a + row;
 
                     // 面朝上（+Y）
+                    // 绕序必须与顶点法线同向（逆时针为正面），否则 Cull Back 会剔掉外表面，
+                    // 反向外扩描边也会把整颗球涂成描边色
                     triangles.Add(a);
-                    triangles.Add(b);
                     triangles.Add(a + 1);
+                    triangles.Add(b);
 
                     triangles.Add(a + 1);
-                    triangles.Add(b);
                     triangles.Add(b + 1);
+                    triangles.Add(b);
                 }
             }
 
@@ -220,3 +224,4 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+

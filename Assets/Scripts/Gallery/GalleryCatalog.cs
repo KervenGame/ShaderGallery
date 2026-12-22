@@ -1,7 +1,7 @@
 namespace ShaderGallery.Gallery
 {
     /// <summary>
-    /// 展厅目录：11 个效果的元数据（名称、场景、缩略图、标签）。
+    /// 展厅目录：12 个效果的元数据（名称、场景、缩略图、标签）。
     /// 新增效果时在这里加一项即可，Hub UI 会自动多出一张卡片。
     /// </summary>
     public static class GalleryCatalog
@@ -119,9 +119,19 @@ namespace ShaderGallery.Gallery
                 Thumbnail = "GalleryPreviews/ScreenRefraction_Preview",
                 Tags = "不透明纹理 · 色散 · 菲涅尔",
                 Description = "玻璃球 / 方块 / 圆环采样屏幕不透明纹理做折射，叠加色散、吸收、磨砂与菲涅尔反射。"
+            },
+            new Entry
+            {
+                DisplayName = "描边 + 卡渲",
+                EnglishName = "Toon Cel",
+                SceneName = "ToonCel",
+                Thumbnail = "GalleryPreviews/ToonCel_Preview",
+                Tags = "反向外扩描边 · 色阶量化 · 硬边高光",
+                Description = "反向外扩描边 + N·L 色阶卡渲：可调色阶数量、硬边高光与边缘光，另带像素级描边宽度。"
             }
         };
     }
 }
+
 
 

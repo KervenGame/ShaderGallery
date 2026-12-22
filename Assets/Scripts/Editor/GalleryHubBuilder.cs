@@ -9,7 +9,7 @@ using ShaderGallery.Gallery;
 namespace ShaderGallery.EditorTools
 {
     /// <summary>
-    /// 一键生成主展厅：把预览图导入 Resources，生成 Gallery 场景，并给 11 个效果场景挂上 ESC 返回组件。
+    /// 一键生成主展厅：把预览图导入 Resources，生成 Gallery 场景，并给 12 个效果场景挂上 ESC 返回组件。
     /// 菜单：ShaderGallery/构建主展厅
     /// </summary>
     public static class GalleryHubBuilder
@@ -183,7 +183,7 @@ namespace ShaderGallery.EditorTools
         }
 
         // ------------------------------------------------------------------
-        // 3. 给 11 个效果场景挂 ESC 返回组件
+        // 3. 给 12 个效果场景挂 ESC 返回组件
         // ------------------------------------------------------------------
 
         private static void AttachReturnComponents()
@@ -256,6 +256,7 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
 
 
 
