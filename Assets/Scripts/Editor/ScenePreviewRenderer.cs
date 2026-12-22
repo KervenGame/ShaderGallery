@@ -54,6 +54,10 @@ namespace ShaderGallery.EditorTools
         public static void RenderToonCel() =>
             Render("Assets/Demo/Scenes/ToonCel.unity", "ToonCel_Preview.png", "ToonCel");
 
+        /// <summary>自定义光照模型预览图。</summary>
+        public static void RenderCustomLighting() =>
+            Render("Assets/Demo/Scenes/CustomLighting.unity", "CustomLighting_Preview.png", "CustomLighting");
+
         /// <summary>渲染溶解过程的多个进度，拼成一张对照图。</summary>
         public static void RenderDissolveSequence()
         {
@@ -198,6 +202,7 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
 
 
 

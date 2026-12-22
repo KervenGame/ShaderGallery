@@ -1,7 +1,7 @@
 namespace ShaderGallery.Gallery
 {
     /// <summary>
-    /// 展厅目录：12 个效果的元数据（名称、场景、缩略图、标签）。
+    /// 展厅目录：13 个效果的元数据（名称、场景、缩略图、标签）。
     /// 新增效果时在这里加一项即可，Hub UI 会自动多出一张卡片。
     /// </summary>
     public static class GalleryCatalog
@@ -128,10 +128,20 @@ namespace ShaderGallery.Gallery
                 Thumbnail = "GalleryPreviews/ToonCel_Preview",
                 Tags = "反向外扩描边 · 色阶量化 · 硬边高光",
                 Description = "反向外扩描边 + N·L 色阶卡渲：可调色阶数量、硬边高光与边缘光，另带像素级描边宽度。"
+            },
+            new Entry
+            {
+                DisplayName = "自定义光照模型",
+                EnglishName = "Custom Lighting",
+                SceneName = "CustomLighting",
+                Thumbnail = "GalleryPreviews/CustomLighting_Preview",
+                Tags = "Oren-Nayar · Minnaert · 各向异性",
+                Description = "自己实现 BRDF：Lambert / Half-Lambert / Oren-Nayar / Minnaert / 次表面 / 各向异性六种模型并排对照。"
             }
         };
     }
 }
+
 
 
 

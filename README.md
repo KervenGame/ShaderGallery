@@ -13,6 +13,8 @@
 | ![流光材质](Screenshots/FlowMap_Preview.png) | ![传送门](Screenshots/Portal_Preview.png) | ![冰冻 / 石化](Screenshots/Freeze_Preview.png) |
 | **体积光** | **屏幕空间折射** | **描边 + 卡渲** |
 | ![体积光](Screenshots/VolumetricLight_Preview.png) | ![屏幕空间折射](Screenshots/ScreenRefraction_Preview.png) | ![描边 + 卡渲](Screenshots/ToonCel_Preview.png) |
+| **自定义光照模型** | | |
+| ![自定义光照模型](Screenshots/CustomLighting_Preview.png) | | |
 
 基于 Unity URP 的手写 HLSL 特效展示库。每个效果做成独立展台，支持编辑模式与运行时实时调参，并附带实现原理文档、踩坑记录和一键重建脚本。
 
@@ -27,7 +29,7 @@
 
 | 效果 | 场景 | 核心技术 | 文档 |
 | --- | --- | --- | --- |
-| **主展厅 Gallery** | `Assets/Demo/Scenes/Gallery.unity` | 12 效果统一入口：卡片列表 + 大图预览 + 场景加载 + ESC 返回 | [Gallery.md](Assets/Docs/Gallery.md) |
+| **主展厅 Gallery** | `Assets/Demo/Scenes/Gallery.unity` | 13 效果统一入口：卡片列表 + 大图预览 + 场景加载 + ESC 返回 | [Gallery.md](Assets/Docs/Gallery.md) |
 | 全息投影 Hologram | `Assets/Demo/Scenes/Hologram.unity` | 菲涅尔边缘光 + 扫描线 + 流动噪声 + 闪烁，叠加混合 | [Hologram.md](Assets/Docs/Hologram.md) |
 | 能量球 EnergyOrb | `Assets/Demo/Scenes/EnergyOrb.unity` | 双 Pass 加法混合、顶点正弦波、流动噪声、脉冲、Bloom | [EnergyOrb.md](Assets/Docs/EnergyOrb.md) |
 | 溶解 Dissolve | `Assets/Demo/Scenes/Dissolve.unity` | 双 Pass 裁剪（外壁 PBR + 烧穿内壁）、3D 值噪声 + 世界高度渐变、烧灼边缘 | [Dissolve.md](Assets/Docs/Dissolve.md) |
@@ -40,6 +42,7 @@
 | 体积光 VolumetricLight | `Assets/Demo/Scenes/VolumetricLight.unity` | 全屏光线步进：深度重建 + 主光阴影采样、Henyey-Greenstein 相位、高通去雾 | [VolumetricLight.md](Assets/Docs/VolumetricLight.md) |
 | 屏幕空间折射 ScreenRefraction | `Assets/Demo/Scenes/ScreenRefraction.unity` | 采样 `_CameraOpaqueTexture` 做折射：IOR 折射 + RGB 色散、Beer-Lambert 吸收、磨砂模糊、菲涅尔反射 | [ScreenRefraction.md](Assets/Docs/ScreenRefraction.md) |
 | 描边 + 卡渲 ToonCel | `Assets/Demo/Scenes/ToonCel.unity` | 反向外扩描边（屏幕空间等宽）+ `N·L` 色阶卡渲、硬边高光、菲涅尔边缘光 | [ToonCel.md](Assets/Docs/ToonCel.md) |
+| 自定义光照模型 CustomLighting | `Assets/Demo/Scenes/CustomLighting.unity` | 手写 BRDF：Lambert / Half-Lambert / Oren-Nayar / Minnaert / 次表面 / Kajiya-Kay 各向异性六种模型并排对照 | [CustomLighting.md](Assets/Docs/CustomLighting.md) |
 
 每个效果在 `Assets/Shaders/` 下有同名 `.shader`，在 `Assets/Materials/` 下有同名 `.mat`，实现细节与完整参数表见各自文档。
 
@@ -75,7 +78,7 @@
 - [x] 体积光 / God Rays（VolumetricLight）
 - [x] 屏幕空间折射（ScreenRefraction）
 - [x] 描边 + 卡渲风格化渲染（ToonCel）
-- [ ] 自定义光照模型
+- [x] 自定义光照模型（CustomLighting）
 
 ## 每个效果的交付标准
 
@@ -98,7 +101,7 @@ ShaderGallery/
 │   ├── Resources/
 │   │   └── GalleryPreviews/   # 主展厅缩略图（构建脚本自动同步）
 │   ├── Demo/
-│   │   └── Scenes/            # 主展厅 + 12 个效果场景
+│   │   └── Scenes/            # 主展厅 + 13 个效果场景
 │   ├── Settings/              # URP 管线与 Volume 配置
 │   ├── Scripts/
 │   │   ├── CameraOrbit/       # 展台相机环绕控制
@@ -111,6 +114,7 @@ ShaderGallery/
 │   │   ├── Freeze/
 │   │   ├── ScreenRefraction/  # 折射演示动画控制
 │   │   ├── ToonCel/           # 卡渲转台动画
+│   │   ├── CustomLighting/    # 自定义光照的灯光环绕
 │   │   └── Editor/            # 场景构建器、网格工厂、预览渲染、菜单
 │   └── Docs/                  # 每个效果的原理文档
 ├── Screenshots/               # 效果预览图
@@ -128,6 +132,7 @@ ShaderGallery/
 ## 参考
 
 - [林新发：Unity ShaderGraph 使用教程与各种特效案例](https://linxinfa.blog.csdn.net/article/details/108049048)
+
 
 
 

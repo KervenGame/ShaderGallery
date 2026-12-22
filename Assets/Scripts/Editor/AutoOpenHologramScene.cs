@@ -91,6 +91,9 @@ namespace ShaderGallery.EditorTools
         [MenuItem("ShaderGallery/打开描边卡渲演示场景", false, 11)]
         public static void OpenToonCelFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/ToonCel.unity");
 
+        [MenuItem("ShaderGallery/打开自定义光照演示场景", false, 12)]
+        public static void OpenCustomLightingFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/CustomLighting.unity");
+
         private static void OpenSceneSafe(string path)
         {
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
@@ -100,6 +103,7 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
 
 
 
