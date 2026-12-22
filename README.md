@@ -14,15 +14,15 @@
 
 | 全息投影 | 能量球 | 溶解 |
 | --- | --- | --- |
-| ![全息投影](Screenshots/Hologram_Preview.png) | ![能量球](Screenshots/EnergyOrb_Preview.png) | ![溶解](Screenshots/Dissolve_Preview.png) |
+| ![全息投影](Screenshots/Gifs/Hologram.gif) | ![能量球](Screenshots/Gifs/EnergyOrb.gif) | ![溶解](Screenshots/Gifs/Dissolve.gif) |
 | **卡通水面** | **屏幕后处理** | **技能范围指示圈** |
-| ![卡通水面](Screenshots/ToonWater_Preview.png) | ![屏幕后处理](Screenshots/ScreenFX_Preview.png) | ![技能范围指示圈](Screenshots/SkillRange_Preview.png) |
+| ![卡通水面](Screenshots/Gifs/ToonWater.gif) | ![屏幕后处理](Screenshots/Gifs/ScreenFX.gif) | ![技能范围指示圈](Screenshots/Gifs/SkillRange.gif) |
 | **流光材质** | **传送门** | **冰冻 / 石化** |
-| ![流光材质](Screenshots/FlowMap_Preview.png) | ![传送门](Screenshots/Portal_Preview.png) | ![冰冻 / 石化](Screenshots/Freeze_Preview.png) |
+| ![流光材质](Screenshots/Gifs/FlowMap.gif) | ![传送门](Screenshots/Gifs/Portal.gif) | ![冰冻 / 石化](Screenshots/Gifs/Freeze.gif) |
 | **体积光** | **屏幕空间折射** | **描边 + 卡渲** |
-| ![体积光](Screenshots/VolumetricLight_Preview.png) | ![屏幕空间折射](Screenshots/ScreenRefraction_Preview.png) | ![描边 + 卡渲](Screenshots/ToonCel_Preview.png) |
+| ![体积光](Screenshots/Gifs/VolumetricLight.gif) | ![屏幕空间折射](Screenshots/Gifs/ScreenRefraction.gif) | ![描边 + 卡渲](Screenshots/Gifs/ToonCel.gif) |
 | **自定义光照模型** | | |
-| ![自定义光照模型](Screenshots/CustomLighting_Preview.png) | | |
+| ![自定义光照模型](Screenshots/Gifs/CustomLighting.gif) | | |
 
 基于 Unity URP 的手写 HLSL 特效展示库。每个效果做成独立展台，支持编辑模式与运行时实时调参，并附带实现原理文档、踩坑记录和一键重建脚本。
 
