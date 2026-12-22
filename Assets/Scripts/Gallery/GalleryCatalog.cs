@@ -1,7 +1,7 @@
 namespace ShaderGallery.Gallery
 {
     /// <summary>
-    /// 展厅目录：9 个效果的元数据（名称、场景、缩略图、标签）。
+    /// 展厅目录：11 个效果的元数据（名称、场景、缩略图、标签）。
     /// 新增效果时在这里加一项即可，Hub UI 会自动多出一张卡片。
     /// </summary>
     public static class GalleryCatalog
@@ -110,8 +110,18 @@ namespace ShaderGallery.Gallery
                 Thumbnail = "GalleryPreviews/VolumetricLight_Preview",
                 Tags = "光线步进 · 阴影采样 · 前向散射",
                 Description = "沿视线步进采样主光阴影，配合 Henyey-Greenstein 相位函数，形成体积光柱。"
+            },
+            new Entry
+            {
+                DisplayName = "屏幕空间折射",
+                EnglishName = "Screen Space Refraction",
+                SceneName = "ScreenRefraction",
+                Thumbnail = "GalleryPreviews/ScreenRefraction_Preview",
+                Tags = "不透明纹理 · 色散 · 菲涅尔",
+                Description = "玻璃球 / 方块 / 圆环采样屏幕不透明纹理做折射，叠加色散、吸收、磨砂与菲涅尔反射。"
             }
         };
     }
 }
+
 

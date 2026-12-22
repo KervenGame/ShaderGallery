@@ -82,6 +82,12 @@ namespace ShaderGallery.EditorTools
         [MenuItem("ShaderGallery/打开冰冻石化演示场景", false, 8)]
         public static void OpenFreezeFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/Freeze.unity");
 
+        [MenuItem("ShaderGallery/打开体积光演示场景", false, 9)]
+        public static void OpenVolumetricLightFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/VolumetricLight.unity");
+
+        [MenuItem("ShaderGallery/打开屏幕空间折射演示场景", false, 10)]
+        public static void OpenScreenRefractionFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/ScreenRefraction.unity");
+
         private static void OpenSceneSafe(string path)
         {
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
@@ -91,6 +97,7 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
 
 
 

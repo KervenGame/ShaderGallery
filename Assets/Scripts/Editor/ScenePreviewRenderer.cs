@@ -46,6 +46,10 @@ namespace ShaderGallery.EditorTools
         public static void RenderVolumetricLight() =>
             Render("Assets/Demo/Scenes/VolumetricLight.unity", "VolumetricLight_Preview.png", "VolumetricLight");
 
+        /// <summary>屏幕空间折射预览图。</summary>
+        public static void RenderScreenRefraction() =>
+            Render("Assets/Demo/Scenes/ScreenRefraction.unity", "ScreenRefraction_Preview.png", "ScreenRefraction");
+
         /// <summary>渲染溶解过程的多个进度，拼成一张对照图。</summary>
         public static void RenderDissolveSequence()
         {
@@ -190,6 +194,7 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+
 
 
 

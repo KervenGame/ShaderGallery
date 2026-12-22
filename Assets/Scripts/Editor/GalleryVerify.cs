@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace ShaderGallery.EditorTools
 {
-    /// <summary>校验主展厅与 9 个效果场景的导航链路完整性。</summary>
+    /// <summary>校验主展厅与 11 个效果场景的导航链路完整性。</summary>
     public static class GalleryVerify
     {
         public static void Run()
@@ -32,7 +32,7 @@ namespace ShaderGallery.EditorTools
             }
             Debug.Log("[Verify] 目录项=" + ShaderGallery.Gallery.GalleryCatalog.Entries.Length);
 
-            // 2. 构建列表：展厅第一，9 个效果全部在列
+            // 2. 构建列表：展厅第一，11 个效果全部在列
             var scenes = EditorBuildSettings.scenes;
             Debug.Log("[Verify] BuildSettings 数量=" + scenes.Length + " 第一项=" + (scenes.Length > 0 ? scenes[0].path : "空"));
 
@@ -100,7 +100,7 @@ namespace ShaderGallery.EditorTools
                     fail++;
                 }
             }
-            Debug.Log("[Verify] 9 个效果场景的 ESC 返回组件已核对");
+            Debug.Log("[Verify] 11 个效果场景的 ESC 返回组件已核对");
 
             // 回到展厅
             EditorSceneManager.OpenScene("Assets/Demo/Scenes/Gallery.unity", OpenSceneMode.Single);
@@ -110,3 +110,4 @@ namespace ShaderGallery.EditorTools
         }
     }
 }
+

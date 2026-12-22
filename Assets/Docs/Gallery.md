@@ -4,7 +4,7 @@
 
 ## 这是什么
 
-把 9 个独立效果串成一个可交互入口的场景。目标是把"9 个 Demo"变成"1 个作品"。
+把 11 个独立效果串成一个可交互入口的场景。目标是把"11 个 Demo"变成"1 个作品"。
 
 ## 功能
 
@@ -47,7 +47,7 @@ Unity 只把**与文件同名的类**识别为脚本资产。`GalleryReturnOnEsc
 
 | 文件 | 作用 |
 | --- | --- |
-| `Assets/Scripts/Gallery/GalleryCatalog.cs` | 9 个效果的元数据（名称、场景、缩略图、标签、描述）|
+| `Assets/Scripts/Gallery/GalleryCatalog.cs` | 11 个效果的元数据（名称、场景、缩略图、标签、描述）|
 | `Assets/Scripts/Gallery/GalleryHubUI.cs` | 主展厅 UI 构建与交互 |
 | `Assets/Scripts/Gallery/GalleryNavigator.cs` | 场景加载与返回 |
 | `Assets/Scripts/Gallery/GalleryReturnOnEsc.cs` | 效果场景里的 ESC 返回组件 |
@@ -67,7 +67,7 @@ Unity.exe -batchmode -quit -projectPath <项目路径> `
 构建脚本会做三件事：
 1. 把 `Screenshots/*_Preview.png` 同步到 `Assets/Resources/GalleryPreviews/`
 2. 生成 `Assets/Demo/Scenes/Gallery.unity`（并提升为 Build Settings 第一项）
-3. 给 9 个效果场景挂上 `GalleryReturnOnEsc`（幂等，重复执行不会叠加）
+3. 给 11 个效果场景挂上 `GalleryReturnOnEsc`（幂等，重复执行不会叠加）
 
 ## 校验
 
@@ -77,7 +77,7 @@ Unity.exe -batchmode -quit -projectPath <项目路径> `
 ```
 
 检查项：目录项与场景/缩略图是否齐全、Build Settings 是否以展厅开头且包含全部场景、
-展厅是否有导航器与 UI、9 个效果场景是否都挂上 ESC 返回组件。
+展厅是否有导航器与 UI、11 个效果场景是否都挂上 ESC 返回组件。
 
 ## 新增效果的步骤
 
@@ -86,3 +86,4 @@ Unity.exe -batchmode -quit -projectPath <项目路径> `
 3. 重跑 `GalleryHubBuilder.BuildAll`
 
 展厅会自动多出一张卡片，缩略图自动同步，ESC 返回组件自动挂上。
+

@@ -38,6 +38,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Demo/Scenes/VolumetricLight.unity
     guid: 3152feb53c25edc459190fd3fb6cf1e6
+  - enabled: 1
+    path: Assets/Demo/Scenes/ScreenRefraction.unity
+    guid: d18428885a87c9745bab78e713460a63
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
