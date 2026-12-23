@@ -129,6 +129,128 @@ namespace ShaderGallery.EditorTools
             CaptureCamera("LiquidLoading_Preview.png", "LiquidLoading", 2.15f);
         }
 
+        // ==================== 第四阶段第二批预览（9 个效果） ====================
+
+        public static void RenderDecalMagicCircle()
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/DecalMagicCircle.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.DecalMagicCircle.DecalMagicCircleController>();
+            if (controller != null)
+            {
+                controller.enabled = false;
+                controller.ApplyPose(1.8f);
+            }
+            CaptureCamera("DecalMagicCircle_Preview.png", "DecalMagicCircle", 2.2f);
+        }
+
+        public static void RenderModelGraffiti()
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/ModelGraffiti.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.Graffiti.ModelGraffitiController>();
+            if (controller == null)
+            {
+                Debug.LogError("[ScenePreviewRenderer] 未找到 ModelGraffitiController");
+                return;
+            }
+            controller.enabled = false;
+            controller.ApplyOfflinePaint(6.8f);
+            CaptureCamera("ModelGraffiti_Preview.png", "ModelGraffiti", 2.5f);
+        }
+
+        public static void RenderScratchCard()
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/ScratchCard.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.ScratchCard.ScratchCardController>();
+            if (controller == null)
+            {
+                Debug.LogError("[ScenePreviewRenderer] 未找到 ScratchCardController");
+                return;
+            }
+            controller.enabled = false;
+            controller.ApplyOfflineScratch(3.4f);
+            CaptureCamera("ScratchCard_Preview.png", "ScratchCard", 2f);
+        }
+
+        public static void RenderBulletTrail()
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/BulletTrail.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.BulletTrail.BulletTrailController>();
+            if (controller == null)
+            {
+                Debug.LogError("[ScenePreviewRenderer] 未找到 BulletTrailController");
+                return;
+            }
+            controller.enabled = false;
+            controller.ApplyPose(1.75f);
+            CaptureCamera("BulletTrail_Preview.png", "BulletTrail", 2.5f);
+        }
+
+        public static void RenderParticleDissolve()
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/ParticleDissolve.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.ParticleDissolve.ParticleDissolveController>();
+            if (controller == null)
+            {
+                Debug.LogError("[ScenePreviewRenderer] 未找到 ParticleDissolveController");
+                return;
+            }
+            controller.enabled = false;
+            controller.ApplyOfflinePose(3.4f, 0.45f);
+            CaptureCamera("ParticleDissolve_Preview.png", "ParticleDissolve", 3.4f);
+        }
+
+        public static void RenderSpriteOutline2D()
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/SpriteOutline2D.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.SpriteOutline2D.SpriteOutline2DController>();
+            if (controller != null)
+            {
+                controller.enabled = false;
+                controller.ApplyOfflinePose(0.4f);
+            }
+            CaptureCamera("SpriteOutline2D_Preview.png", "SpriteOutline2D", 1.4f);
+        }
+
+        public static void RenderUITransition()
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/UITransition.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.UITransition.UITransitionController>();
+            if (controller != null)
+            {
+                controller.enabled = false;
+                controller.ApplyOfflinePose(0.46f, 0f);
+            }
+            CaptureCamera("UITransition_Preview.png", "UITransition", 2f);
+        }
+
+        public static void RenderMetalIce()
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/MetalIce.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.MetalIce.MetalIceController>();
+            if (controller != null)
+            {
+                controller.enabled = false;
+                controller.ApplyOfflinePose(1.6f);
+            }
+            CaptureCamera("MetalIce_Preview.png", "MetalIce", 1.2f);
+        }
+
+        public static void RenderFlagWave() =>
+            Render("Assets/Demo/Scenes/FlagWave.unity", "FlagWave_Preview.png", "FlagWave", -1f, -1f, -1f, 3.6f);
+
+        public static void RenderPhase4Batch2()
+        {
+            RenderDecalMagicCircle();
+            RenderModelGraffiti();
+            RenderScratchCard();
+            RenderBulletTrail();
+            RenderParticleDissolve();
+            RenderSpriteOutline2D();
+            RenderUITransition();
+            RenderMetalIce();
+            RenderFlagWave();
+        }
+
         /// <summary>一次渲染第四阶段全部 6 张新效果预览图。</summary>
         public static void RenderPhase4Batch1()
         {

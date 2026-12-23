@@ -46,7 +46,30 @@ namespace ShaderGallery.EditorTools
             Render("Lightning", "Assets/Demo/Scenes/Lightning.unity", 32, LightningPose);
             Render("LiquidLoading", "Assets/Demo/Scenes/LiquidLoading.unity", 32, LiquidPose);
 
+            RenderPhase4Batch2Frames();
+
             Debug.Log("[GifFrameRenderer] 全部帧渲染完成");
+        }
+
+        [MenuItem("ShaderGallery/渲染第四阶段第二批 GIF 帧序列", false, 34)]
+        public static void RenderPhase4Batch2()
+        {
+            RenderPhase4Batch2Frames();
+            Debug.Log("[GifFrameRenderer] 第四阶段第二批帧渲染完成");
+        }
+
+        private static void RenderPhase4Batch2Frames()
+        {
+            // Decal 用 48 帧转满一整圈 360°，首尾严格闭合且转速舒适
+            Render("DecalMagicCircle", "Assets/Demo/Scenes/DecalMagicCircle.unity", 48, DecalPose);
+            Render("ModelGraffiti", "Assets/Demo/Scenes/ModelGraffiti.unity", 32, GraffitiPose);
+            Render("ScratchCard", "Assets/Demo/Scenes/ScratchCard.unity", 32, ScratchPose);
+            Render("BulletTrail", "Assets/Demo/Scenes/BulletTrail.unity", 32, BulletTrailPose);
+            Render("ParticleDissolve", "Assets/Demo/Scenes/ParticleDissolve.unity", 32, ParticleDissolvePose);
+            Render("SpriteOutline2D", "Assets/Demo/Scenes/SpriteOutline2D.unity", 32, SpriteOutlinePose);
+            Render("UITransition", "Assets/Demo/Scenes/UITransition.unity", 32, UITransitionPose);
+            Render("MetalIce", "Assets/Demo/Scenes/MetalIce.unity", 32, MetalIcePose);
+            Render("FlagWave", "Assets/Demo/Scenes/FlagWave.unity", 32, TimePose);
         }
 
         /// <summary>单独重渲模型裁切的 GIF 帧（便于微调进度区间后快速更新）。</summary>
@@ -417,6 +440,79 @@ namespace ShaderGallery.EditorTools
             var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.LiquidLoading.LiquidLoadingController>();
             if (controller == null) return;
             controller.SetFill(t);
+        }
+
+        private static void DecalPose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.DecalMagicCircle.DecalMagicCircleController>();
+            if (controller == null) return;
+            float period = 360f / Mathf.Max(Mathf.Abs(controller.spinSpeed), 1f);
+            controller.ApplyPose(t * period);
+        }
+
+        private static void GraffitiPose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.Graffiti.ModelGraffitiController>();
+            if (controller == null) return;
+            controller.ApplyOfflinePaint(t * 7f);
+        }
+
+        private static void ScratchPose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.ScratchCard.ScratchCardController>();
+            if (controller == null) return;
+            controller.ApplyOfflineScratch(t * controller.demoDuration);
+        }
+
+        private static void BulletTrailPose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.BulletTrail.BulletTrailController>();
+            if (controller == null) return;
+            float period = (Mathf.PI * 2f) / Mathf.Max(controller.orbitSpeed, 0.01f);
+            controller.ApplyPose(t * period);
+        }
+
+        private static void ParticleDissolvePose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.ParticleDissolve.ParticleDissolveController>();
+            if (controller == null) return;
+            // 溶解进度在 0.08~0.58 之间往复，模拟时间固定在稳定喷流段 2.6~3.8s：每一帧都有丰满喷泉与灼烧洞纹
+            controller.ApplyOfflinePose(2.6f + t * 1.2f, Mathf.Lerp(0.08f, 0.58f, TriangleWave(t)));
+        }
+
+        /// <summary>单独重渲粒子溶解 GIF 帧并复原材质默认值（供命令行调用）。</summary>
+        public static void RenderParticleDissolveGifAndRestore()
+        {
+            Render("ParticleDissolve", "Assets/Demo/Scenes/ParticleDissolve.unity", 32, ParticleDissolvePose);
+            ParticleDissolveSceneBuilder.BuildMaterial();
+            AssetDatabase.SaveAssets();
+            GalleryVerify.Run();
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Demo/Scenes/Gallery.unity");
+        }
+
+        private static void SpriteOutlinePose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.SpriteOutline2D.SpriteOutline2DController>();
+            if (controller == null) return;
+            controller.ApplyOfflinePose(t * 6f);
+        }
+
+        private static void UITransitionPose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.UITransition.UITransitionController>();
+            if (controller == null) return;
+            float scaled = t * 4f;
+            int mode = Mathf.Clamp(Mathf.FloorToInt(scaled), 0, 3);
+            float localT = Mathf.Clamp01(scaled - mode);
+            float progress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(localT * 1.15f));
+            controller.ApplyOfflinePose(progress, mode);
+        }
+
+        private static void MetalIcePose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.MetalIce.MetalIceController>();
+            if (controller == null) return;
+            controller.ApplyOfflinePose(t * 8f);
         }
     }
 }

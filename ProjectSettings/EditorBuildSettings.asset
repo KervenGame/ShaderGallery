@@ -65,6 +65,33 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Demo/Scenes/LiquidLoading.unity
     guid: bf3ee504f9aa57b41a446bae72846e5d
+  - enabled: 1
+    path: Assets/Demo/Scenes/DecalMagicCircle.unity
+    guid: b400c9e562532b848848a72d2e8914ed
+  - enabled: 1
+    path: Assets/Demo/Scenes/ModelGraffiti.unity
+    guid: a652f1f92ce4a564aa6ce93a86802f15
+  - enabled: 1
+    path: Assets/Demo/Scenes/ScratchCard.unity
+    guid: 368a4e37576de6a4dbb9fd1411fa50b7
+  - enabled: 1
+    path: Assets/Demo/Scenes/BulletTrail.unity
+    guid: 853391c4c9b37d14aa98e8add4fa6945
+  - enabled: 1
+    path: Assets/Demo/Scenes/ParticleDissolve.unity
+    guid: 56be148930d4e604eaf480fb9024d7a5
+  - enabled: 1
+    path: Assets/Demo/Scenes/SpriteOutline2D.unity
+    guid: 7ba1094ac9374df4093029371f9ab056
+  - enabled: 1
+    path: Assets/Demo/Scenes/UITransition.unity
+    guid: e0871ba39e6c6464caec10749b87a543
+  - enabled: 1
+    path: Assets/Demo/Scenes/MetalIce.unity
+    guid: d637406c20711374abf0586844de75d0
+  - enabled: 1
+    path: Assets/Demo/Scenes/FlagWave.unity
+    guid: ef13386b87890b84fb7ba99090b904a1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -191,6 +191,87 @@ namespace ShaderGallery.Gallery
                 Thumbnail = "GalleryPreviews/LiquidLoading_Preview",
                 Tags = "UV 液面 · 双波叠加 · Quad/UI 通用",
                 Description = "纯 UV 圆遮罩 + 双正弦液面 + 上升气泡的 2D 水球，同一份手写 HLSL 同时驱动 3D Quad 和 UGUI Image，水位循环充能。"
+            },
+            new Entry
+            {
+                DisplayName = "Decal 法阵投影",
+                EnglishName = "Decal Magic Circle",
+                SceneName = "DecalMagicCircle",
+                Thumbnail = "GalleryPreviews/DecalMagicCircle_Preview",
+                Tags = "DecalProjector · 符文法阵 · 凹凸贴合",
+                Description = "URP Decal Projector 把程序化符文法阵投到高低错落石块、斜面与地面之上，法阵原地旋转呼吸，外圈配手写能量光环。"
+            },
+            new Entry
+            {
+                DisplayName = "模型涂鸦",
+                EnglishName = "Model Graffiti",
+                SceneName = "ModelGraffiti",
+                Thumbnail = "GalleryPreviews/ModelGraffiti_Preview",
+                Tags = "UV 画笔 · 像素涂抹 · 右键涂鸦",
+                Description = "可读写画布贴图 + 软圆笔刷把霓虹色彩直接喷到 UV 上；按住右键在模型表面涂鸦，空格重播，数字键 1-6 换画笔色。"
+            },
+            new Entry
+            {
+                DisplayName = "刮刮乐",
+                EnglishName = "Scratch Card",
+                SceneName = "ScratchCard",
+                Thumbnail = "GalleryPreviews/ScratchCard_Preview",
+                Tags = "遮罩擦除 · 金属涂层 · 刮痕亮边",
+                Description = "UGUI 奖品卡覆盖金属扭索纹涂层，左键刮动实时擦除遮罩露出大奖；刮痕边缘带金属剥光亮边并统计刮开百分比。"
+            },
+            new Entry
+            {
+                DisplayName = "子弹拖尾",
+                EnglishName = "Bullet Trail",
+                SceneName = "BulletTrail",
+                Thumbnail = "GalleryPreviews/BulletTrail_Preview",
+                Tags = "TrailRenderer · 能量流光 · 头尾渐变",
+                Description = "三枚彩色发光弹丸穿梭霓虹靶环，TrailRenderer 拖尾叠加横向羽化、中心亮核与滚动流光丝，头部炽亮尾端消散。"
+            },
+            new Entry
+            {
+                DisplayName = "粒子溶解",
+                EnglishName = "Particle Dissolve",
+                SceneName = "ParticleDissolve",
+                Thumbnail = "GalleryPreviews/ParticleDissolve_Preview",
+                Tags = "ParticleSystem · 粒子噪声 · 烧灼边",
+                Description = "ParticleSystem 粒子群用顶点色 Alpha 作稳定随机种子驱动独特噪声图案，在喷涌上升中被波浪式灼烧出洞并消散。"
+            },
+            new Entry
+            {
+                DisplayName = "2D 描边",
+                EnglishName = "2D Sprite Outline",
+                SceneName = "SpriteOutline2D",
+                Thumbnail = "GalleryPreviews/SpriteOutline2D_Preview",
+                Tags = "邻域 Alpha · 彩虹流光 · 不规则描边",
+                Description = "对精灵 Alpha 做邻域膨胀提取外轮廓：支持等宽规则描边、彩虹流光描边、噪声宽度调制的不规则描边与柔和外发光。"
+            },
+            new Entry
+            {
+                DisplayName = "UI 过场",
+                EnglishName = "UI Transition",
+                SceneName = "UITransition",
+                Thumbnail = "GalleryPreviews/UITransition_Preview",
+                Tags = "四模式转场 · 亮边扫描 · 进度可调",
+                Description = "两套 UI 面板间的手写过场：噪声溶解、斜切扫场、圆形扩散、百叶窗格四种模式，带发光过渡前沿与进度/模式滑条。"
+            },
+            new Entry
+            {
+                DisplayName = "不锈钢与冰晶",
+                EnglishName = "Metal & Ice",
+                SceneName = "MetalIce",
+                Thumbnail = "GalleryPreviews/MetalIce_Preview",
+                Tags = "视角UV偏移 · 拉丝金属 · 冰晶晶格",
+                Description = "切线空间 View Direction 驱动 UV 偏移模拟视差纹，左侧不锈钢拉丝棚灯反射与右侧 Voronoi 冰晶晶格并排，可连续互化。"
+            },
+            new Entry
+            {
+                DisplayName = "红旗飘飘",
+                EnglishName = "Flag Wave",
+                SceneName = "FlagWave",
+                Thumbnail = "GalleryPreviews/FlagWave_Preview",
+                Tags = "UV.x 旗根固定 · 顶点波场 · 动态旗影",
+                Description = "UV.x 权重锁定旗杆根部，叠加正弦与噪声顶点位移并有限差分重算法线；带五角徽章，ShadowCaster 同步投出飘动旗影。"
             }
         };
     }

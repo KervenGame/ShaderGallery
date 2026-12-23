@@ -112,6 +112,33 @@ namespace ShaderGallery.EditorTools
         [MenuItem("ShaderGallery/打开Loading水球演示场景", false, 18)]
         public static void OpenLiquidLoadingFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/LiquidLoading.unity");
 
+        [MenuItem("ShaderGallery/打开Decal法阵投影演示场景", false, 19)]
+        public static void OpenDecalMagicCircleFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/DecalMagicCircle.unity");
+
+        [MenuItem("ShaderGallery/打开模型涂鸦演示场景", false, 20)]
+        public static void OpenModelGraffitiFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/ModelGraffiti.unity");
+
+        [MenuItem("ShaderGallery/打开刮刮乐演示场景", false, 21)]
+        public static void OpenScratchCardFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/ScratchCard.unity");
+
+        [MenuItem("ShaderGallery/打开子弹拖尾演示场景", false, 22)]
+        public static void OpenBulletTrailFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/BulletTrail.unity");
+
+        [MenuItem("ShaderGallery/打开粒子溶解演示场景", false, 23)]
+        public static void OpenParticleDissolveFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/ParticleDissolve.unity");
+
+        [MenuItem("ShaderGallery/打开2D描边演示场景", false, 24)]
+        public static void OpenSpriteOutline2DFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/SpriteOutline2D.unity");
+
+        [MenuItem("ShaderGallery/打开UI过场演示场景", false, 25)]
+        public static void OpenUITransitionFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/UITransition.unity");
+
+        [MenuItem("ShaderGallery/打开不锈钢冰晶演示场景", false, 26)]
+        public static void OpenMetalIceFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/MetalIce.unity");
+
+        [MenuItem("ShaderGallery/打开红旗飘飘演示场景", false, 27)]
+        public static void OpenFlagWaveFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/FlagWave.unity");
+
         private static void OpenSceneSafe(string path)
         {
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
