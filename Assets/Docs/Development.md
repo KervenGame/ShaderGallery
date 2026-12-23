@@ -25,17 +25,7 @@
 ## 重新生成演示 GIF
 
 1. 菜单 `ShaderGallery → 渲染 GIF 帧序列`（或命令行 `-executeMethod ShaderGallery.EditorTools.GifFrameRenderer.RenderAll`），逐帧输出到 `Logs/gif_frames/<效果名>/`
-2. 每个效果单独合成 GIF 到 `Screenshots/Gifs/<效果名>.gif`：
-
-```bash
-for n in Hologram EnergyOrb Dissolve ToonWater ScreenFX SkillRange FlowMap Portal Freeze VolumetricLight ScreenRefraction ToonCel CustomLighting; do
-  ffmpeg -framerate 12 -i "Logs/gif_frames/$n/frame_%03d.png" \
-    -vf "split[s0][s1];[s0]palettegen=max_colors=180:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" \
-    -loop 0 "Screenshots/Gifs/$n.gif"
-done
-```
-
-3. 把各效果帧按 README 顺序拼成连续序列后，合成总览 GIF：
+2. 把各效果帧按 README 顺序拼成连续序列后，用 ffmpeg 合成：
 
 ```bash
 ffmpeg -framerate 12 -i seq_%04d.png \
