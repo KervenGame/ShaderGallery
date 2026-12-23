@@ -139,7 +139,8 @@ Shader "ShaderGallery/EnergyOrb"
         Pass
         {
             Name "OrbOuter"
-            Tags { "LightMode" = "UniversalForward" }
+            // URP 对同一 ShaderTagId 只绘制一次；第二个前向 Pass 须用 SRPDefaultUnlit 才会被执行
+            Tags { "LightMode" = "SRPDefaultUnlit" }
 
             Blend SrcAlpha One
             ZWrite Off
@@ -213,7 +214,10 @@ Shader "ShaderGallery/EnergyOrb"
             {
                 float3 nrm = normalize(input.normalWS);
                 float3 viewDir = normalize(GetWorldSpaceViewDir(input.positionWS));
-                float fresnel = pow(saturate(1.0 - saturate(dot(nrm, viewDir))), _FresnelPower);
+                // 本 Pass 为 Cull Front（背面半球），法线背向相机 dot < 0；用 abs 取视线夹角余弦，
+                // 才能让圆心处 fresnel≈0、轮廓边缘 fresnel=1，而不是整片恒为 1 把内芯盖成均匀色饼
+                float ndv = abs(dot(nrm, viewDir));
+                float fresnel = pow(1.0 - saturate(ndv), _FresnelPower);
 
                 float2 uv1 = input.positionWS.xy * _NoiseScale + _Time.y * _FlowSpeed1;
                 float2 uv2 = input.positionWS.zy * _NoiseScale * 1.15 - _Time.y * _FlowSpeed2;

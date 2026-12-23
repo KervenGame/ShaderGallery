@@ -1,10 +1,10 @@
 # 溶解效果（Dissolve）
 
-![预览](../Screenshots/Dissolve_Preview.png)
+![预览](../../Screenshots/Dissolve_Preview.png)
 
 溶解过程（进度 0 → 0.25 → 0.5 → 0.75 → 0.92）：
 
-![过程对照](../Screenshots/Dissolve_Sequence.png)
+![过程对照](../../Screenshots/Dissolve_Sequence.png)
 
 ## 效果目标
 
@@ -15,12 +15,14 @@
 
 手写 HLSL（URP Lit 光照 + 双 Pass），基于 **3D 值噪声 + 世界坐标高度渐变** 做阈值裁剪。
 
-| Pass | Cull | 作用 |
-| --- | --- | --- |
-| `DissolveForward` | Back | 正常 PBR 光照（`UniversalFragmentPBR`）|
-| `DissolveBack` | Front | 溶解后露出的内壁，压暗基础色 + 更亮的烧灼边缘 |
+| Pass | LightMode | Cull | 作用 |
+| --- | --- | --- | --- |
+| `DissolveForward` | `UniversalForward` | Back | 正常 PBR 光照（`UniversalFragmentPBR`）|
+| `DissolveBack` | `SRPDefaultUnlit` | Front | 溶解后露出的内壁，压暗基础色 + 更亮的烧灼边缘 |
 
 两个 Pass 共用同一套溶解计算，保证内外壁的裁剪边界完全一致，不会出现"外壁没了内壁还在"的穿帮。
+
+> 重要修复：第二个 Pass `DissolveBack` 早期也写成 `UniversalForward`。URP 对同一 ShaderTagId 只绘制一次，导致内壁 Pass 从未被执行（孔洞处只是直接看穿背景）。改为 `SRPDefaultUnlit`（URP 默认绘制列表包含该 Tag）后，真正出现了带压暗内壁与烧灼内缘的断面层次，预览图与 GIF 已同步重录。
 
 - Shader：`Assets/Shaders/Dissolve.shader`
 - 材质：`Assets/Materials/Dissolve.mat`
@@ -89,7 +91,7 @@ Unity.exe -batchmode -quit -projectPath <项目路径> `
 
 ## 注意事项
 
-- 预览图与对照图由 `ScenePreviewRenderer` 离线渲染，**不含 Bloom**，实际 Play 模式边缘辉光会更明显
+- 预览图与对照图由 `ScenePreviewRenderer` 离线渲染；相机已开启 `renderPostProcessing` 并配置全局 Bloom Volume，因此离线预览同样包含 Bloom 辉光
 - 物体移动或缩放后，调用 `DissolveController.ApplyHeightBounds()`（或右键菜单"按当前包围盒重算高度范围"）重算世界高度范围
 - 想改成"从上往下"或"从左往右"，把 `ComputeDissolve` 里的 `positionWS.y` 换成立轴即可
 

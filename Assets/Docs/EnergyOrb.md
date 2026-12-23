@@ -1,6 +1,6 @@
 # 能量球（Energy Orb）
 
-![预览](../Screenshots/EnergyOrb_Preview.png)
+![预览](../../Screenshots/EnergyOrb_Preview.png)
 
 ## 效果目标
 
@@ -11,12 +11,14 @@
 
 手写 HLSL（URP Transparent），**两个 Pass** 叠加：
 
-| Pass | Cull | 作用 |
-| --- | --- | --- |
-| `OrbInner` | Front | 透过外表面看到的内芯，偏核心色，正对相机处最亮 |
-| `OrbOuter` | Back | 菲涅尔边缘光 + 表面流动纹理 |
+| Pass | LightMode | Cull | 作用 |
+| --- | --- | --- | --- |
+| `OrbInner` | `UniversalForward` | Back（近侧外表面） | 内芯：核心色 + 正对相机处 `pow(facing, 1.8)` 最亮 |
+| `OrbOuter` | `SRPDefaultUnlit` | Front（远侧背面半球） | 菲涅尔边缘光（用 `abs(dot(N,V))` 保证边缘亮、中心透明）+ 表面流动纹理 |
 
 两个 Pass 都用 `Blend SrcAlpha One`（加法混合）+ `ZWrite Off`，叠加后形成"体积发光"的感觉。
+
+> 重要修复：第二个 Pass `OrbOuter` 早期也写成 `UniversalForward`，被 URP 忽略，实际只画了 `OrbInner` 单层。改为 `SRPDefaultUnlit` 恢复双层叠加时发现，`OrbOuter` 是 `Cull Front`（背面半球，法线 `dot(N,V) < 0`），原先直接 `saturate(dot(N,V))` 会把整个背面的菲涅尔算成恒 1，变成一层均匀青色薄饼盖住内芯；改为 `abs(dot(N,V))` 后菲涅尔在圆心为 0、轮廓边缘为 1，形成真正的“亮核 + 青色边缘光晕”叠加。预览图与 GIF 已同步重录。
 这也是为什么不再额外套一层球壳——双 Pass 已经足够，套壳会在边缘出现一圈生硬的暗环。
 
 - Shader：`Assets/Shaders/EnergyOrb.shader`
@@ -87,7 +89,7 @@ Unity.exe -batchmode -quit -projectPath <项目路径> `
 
 ## 注意事项
 
-- 预览图 `EnergyOrb_Preview.png` 由 `ScenePreviewRenderer` 离线渲染，**不含 Bloom**（`cam.Render()` 不执行 URP 后处理），实际 Play 模式会更亮、带辉光
+- 预览图 `EnergyOrb_Preview.png` 由 `ScenePreviewRenderer` 离线渲染；相机已开启 `renderPostProcessing` 并挂全局 Bloom Volume，离线预览同样包含 Bloom 辉光
 - 若觉得太亮，优先调低 `_Intensity`；若边缘辉光不够，调高 Volume 里的 Bloom `intensity` 或降低 `threshold`
 
 ## 后续可扩展

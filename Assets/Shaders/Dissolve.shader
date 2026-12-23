@@ -216,7 +216,8 @@ Shader "ShaderGallery/Dissolve"
         Pass
         {
             Name "DissolveBack"
-            Tags { "LightMode" = "UniversalForward" }
+            // URP 对同一 ShaderTagId 只绘制一次；第二个前向 Pass 须用 SRPDefaultUnlit 才会被执行
+            Tags { "LightMode" = "SRPDefaultUnlit" }
 
             Cull Front
             ZWrite On
