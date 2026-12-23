@@ -1,19 +1,20 @@
 # 主展厅（Gallery Hub）
 
-![主展厅](../Screenshots/Gallery_Preview.png)
+![主展厅](../../Screenshots/Gallery_Preview.png)
 
 ## 这是什么
 
-把 13 个独立效果串成一个可交互入口的场景。目标是把"13 个 Demo"变成"1 个作品"。
+把 19 个独立效果串成一个可交互入口的场景。目标是把"19 个 Demo"变成"1 个作品"。
 
 ## 功能
 
 | 功能 | 说明 |
 | --- | --- |
-| 效果列表 | 左侧 9 张卡片，显示名称、英文名、技术标签 |
+| 效果列表 | 左侧可滚动列表展示全部 19 张卡片，显示名称、英文名、技术标签 |
 | 大图预览 | 右侧实时显示所选效果的截图与描述 |
 | 点击进入 | 点卡片选中，点「进入演示  ▶」或按回车加载对应场景 |
-| 数字键切换 | `1`–`9` 快速选中对应效果 |
+| 数字键切换 | `1`–`9` 快速选中前 9 个效果 |
+| 方向键选择 | `↑` / `↓` 逐个切换全部 19 个效果，左侧列表自动滚动保证选中卡片可见 |
 | ESC 返回 | 进入演示后按 `ESC` 回到展厅 |
 | 鼠标悬停 | 卡片高亮 |
 
@@ -47,7 +48,7 @@ Unity 只把**与文件同名的类**识别为脚本资产。`GalleryReturnOnEsc
 
 | 文件 | 作用 |
 | --- | --- |
-| `Assets/Scripts/Gallery/GalleryCatalog.cs` | 13 个效果的元数据（名称、场景、缩略图、标签、描述）|
+| `Assets/Scripts/Gallery/GalleryCatalog.cs` | 19 个效果的元数据（名称、场景、缩略图、标签、描述）|
 | `Assets/Scripts/Gallery/GalleryHubUI.cs` | 主展厅 UI 构建与交互 |
 | `Assets/Scripts/Gallery/GalleryNavigator.cs` | 场景加载与返回 |
 | `Assets/Scripts/Gallery/GalleryReturnOnEsc.cs` | 效果场景里的 ESC 返回组件 |
@@ -67,7 +68,7 @@ Unity.exe -batchmode -quit -projectPath <项目路径> `
 构建脚本会做三件事：
 1. 把 `Screenshots/*_Preview.png` 同步到 `Assets/Resources/GalleryPreviews/`
 2. 生成 `Assets/Demo/Scenes/Gallery.unity`（并提升为 Build Settings 第一项）
-3. 给 13 个效果场景挂上 `GalleryReturnOnEsc`（幂等，重复执行不会叠加）
+3. 给全部 19 个效果场景挂上 `GalleryReturnOnEsc`（幂等，重复执行不会叠加）
 
 ## 校验
 
@@ -77,7 +78,7 @@ Unity.exe -batchmode -quit -projectPath <项目路径> `
 ```
 
 检查项：目录项与场景/缩略图是否齐全、Build Settings 是否以展厅开头且包含全部场景、
-展厅是否有导航器与 UI、13 个效果场景是否都挂上 ESC 返回组件。
+展厅是否有导航器与 UI、19 个效果场景是否都挂上 ESC 返回组件。
 
 ## 新增效果的步骤
 

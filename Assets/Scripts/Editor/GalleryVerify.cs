@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace ShaderGallery.EditorTools
 {
-    /// <summary>校验主展厅与 13 个效果场景的导航链路完整性。</summary>
+    /// <summary>校验主展厅与目录中全部效果场景的导航链路完整性。</summary>
     public static class GalleryVerify
     {
         public static void Run()
@@ -100,7 +100,7 @@ namespace ShaderGallery.EditorTools
                     fail++;
                 }
             }
-            Debug.Log("[Verify] 13 个效果场景的 ESC 返回组件已核对");
+            Debug.Log("[Verify] " + ShaderGallery.Gallery.GalleryCatalog.Entries.Length + " 个效果场景的 ESC 返回组件已核对");
 
             // 回到展厅
             EditorSceneManager.OpenScene("Assets/Demo/Scenes/Gallery.unity", OpenSceneMode.Single);

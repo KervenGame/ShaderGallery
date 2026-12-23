@@ -24,14 +24,32 @@
 
 ## 重新生成演示 GIF
 
-1. 菜单 `ShaderGallery → 渲染 GIF 帧序列`（或命令行 `-executeMethod ShaderGallery.EditorTools.GifFrameRenderer.RenderAll`），逐帧输出到 `Logs/gif_frames/<效果名>/`
-2. 把各效果帧按 README 顺序拼成连续序列后，用 ffmpeg 合成：
+1. 菜单 `ShaderGallery → 渲染 GIF 帧序列`（或命令行 `-executeMethod ShaderGallery.EditorTools.GifFrameRenderer.RenderAll`），把全部 19 个效果逐帧渲染到 `Logs/gif_frames/<SceneName>/frame_000.png ...`（只渲染第四阶段可用菜单 `ShaderGallery/渲染第四阶段 GIF 帧序列` 或 `GifFrameRenderer.RenderPhase4`）
+2. 用 ffmpeg 给每个效果片段叠加中英文名称角标后 `concat` 拼接，再调色板生成 GIF。中文需指定系统字体（Windows 示例 `'C\:/Windows/Fonts/msyh.ttc'`，冒号前加反斜杠转义）：
 
 ```bash
-ffmpeg -framerate 12 -i seq_%04d.png \
-  -vf "split[s0][s1];[s0]palettegen=max_colors=200:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" \
+# 每个片段先 drawtext 角标（[0:v]...[v0]），再用 concat=n=19:v=1:a=0 拼接，最后 palettegen/paletteuse
+ffmpeg -y -framerate 12 -i Logs/gif_frames/Hologram/frame_%03d.png ... \
+  -filter_complex "[0:v]drawtext=fontfile='C\:/Windows/Fonts/msyh.ttc':text='全息投影  Hologram':box=1:boxcolor=black@0.55:boxborderw=8:x=16:y=16[v0];...;[v0][v1]...concat=n=19:v=1:a=0,split[s0][s1];[s0]palettegen=max_colors=200:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" \
   -loop 0 Screenshots/ShaderGallery_Demo.gif
 ```
+
+## 一键构建并校验第四阶段
+
+命令行一条 `-executeMethod` 跑完「构建第四阶段全部场景（含更新后的 ScreenFX）→ 渲染新预览与 ScreenFX 预览 → 复原干净默认材质 → 同步 Resources 缩略图与 ESC 返回组件 → 渲染主展厅预览图 → 跑 `GalleryVerify`」：
+
+```powershell
+Unity.exe -batchmode -quit -projectPath <项目路径> `
+  -executeMethod ShaderGallery.EditorTools.Phase4SceneBuilder.BuildRenderAndVerify -logFile Logs/phase4_build.log
+```
+
+## URP 手写 Shader 易踩坑清单
+
+- **同材质多 Pass 不能用两个相同的 `UniversalForward`**：URP 对同一 ShaderTagId 只绘制一次。需要同时画两个前向 Pass（如描边 + 卡渲、外壁 + 内壁）时，第二个 Pass 写 `"LightMode" = "SRPDefaultUnlit"`（URP 默认绘制列表包含它）。
+- **裁剪效果要同步写阴影与深度裁剪**：只 `clip` 颜色 Pass 会导致“模型削掉了但地上完整影子/深度还在”。`ShadowCaster` 与 `DepthOnly` 也调用同一个裁剪判断函数（可用 SubShader 内 `HLSLINCLUDE` 共享函数与 `CBUFFER`，顺便满足 SRP Batcher 的 CBUFFER 布局一致要求）。
+- **全屏 Quad 采样 `_CameraOpaqueTexture` 注意 UV 翻转**：顶点直接写裁剪空间时，渲染到 RenderTexture（`_ProjectionParams.x < 0`）要翻转采样 UV；需要 `PC_RPAsset` 开启 Opaque Texture。
+- **离线批处理渲染要显式推进 `_Time` 与控制器姿态**：`cam.Render()` 在编辑模式下不会自动按播放时间推进 `_Time`，也不执行 `Start/Awake`。预览或 GIF 渲染用 `Shader.SetGlobalVector("_Time", ...)` 并调用各 Controller 的 `SetProgress` / `SetStrike` / `SetOrbitTime` 等确定性方法。
+- **画电弧/曲线光晕用点到线段距离（Segment SDF）**：不要用 `abs(uv.x - f(uv.y))` 水平距离近似曲线光晕，陡坡段会出现梳齿状横向条纹。
 
 ## 命名规范
 

@@ -13,6 +13,7 @@ namespace ShaderGallery.Gallery
     {
         private const float SidebarWidth = 420f;
         private const float CardHeight = 74f;
+        private const float CardSpacing = 6f;
         private const float PreviewHeight = 420f;
         private const float PreviewTop = 150f;
         private const float Left = SidebarWidth + 56f;
@@ -36,6 +37,8 @@ namespace ShaderGallery.Gallery
         private Text _previewTags;
         private Text _previewDescription;
         private RawImage _previewImage;
+        private ScrollRect _scrollRect;
+        private RectTransform _contentRt;
 
         private void Start()
         {
@@ -57,13 +60,23 @@ namespace ShaderGallery.Gallery
                 EnterSelected();
             }
 
-            // 数字键 1-9 快速选择
+            // 数字键 1-9 快速选择前 9 个
             for (int i = 0; i < GalleryCatalog.Entries.Length && i < 9; i++)
             {
                 if (Input.GetKeyDown(KeyCode.Alpha1 + i))
                 {
                     Select(i);
                 }
+            }
+
+            // 上下方向键逐个选择并自动滚动到可见位置（覆盖 10 号以后的全部卡片）
+            if (Input.GetKeyDown(KeyCode.DownArrow))
+            {
+                Select(_selectedIndex + 1);
+            }
+            else if (Input.GetKeyDown(KeyCode.UpArrow))
+            {
+                Select(_selectedIndex - 1);
             }
         }
 
@@ -97,7 +110,7 @@ namespace ShaderGallery.Gallery
 
             var subtitle = CreateText(root, "Subtitle", 20, TextAnchor.MiddleLeft, TextMuted, FontStyle.Normal);
             subtitle.text = "URP 手写 HLSL 特效集  ·  " + GalleryCatalog.Entries.Length +
-                            " 个效果  ·  点击卡片或按回车进入，演示内按 ESC 返回";
+                            " 个效果  ·  点击 / 1-9 / ↑↓ 选择，回车进入，ESC 返回";
             SetRect(subtitle.rectTransform, Left, -96f, 1100f, 28f);
 
             BuildSidebar(root);
@@ -134,10 +147,12 @@ namespace ShaderGallery.Gallery
             scroll.vertical = true;
             scroll.movementType = ScrollRect.MovementType.Clamped;
             scroll.scrollSensitivity = 40f;
+            _scrollRect = scroll;
 
             var content = new GameObject("Content", typeof(RectTransform),
                 typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
             var contentRt = (RectTransform)content.transform;
+            _contentRt = contentRt;
             contentRt.SetParent(viewportRt, false);
             contentRt.anchorMin = new Vector2(0f, 1f);
             contentRt.anchorMax = new Vector2(1f, 1f);
@@ -147,7 +162,7 @@ namespace ShaderGallery.Gallery
 
             var layout = content.GetComponent<VerticalLayoutGroup>();
             layout.childAlignment = TextAnchor.UpperCenter;
-            layout.spacing = 6f;
+            layout.spacing = CardSpacing;
             layout.childControlHeight = true;
             layout.childControlWidth = true;
             layout.childForceExpandHeight = false;
@@ -313,6 +328,48 @@ namespace ShaderGallery.Gallery
                 _previewImage.color = new Color(0.12f, 0.14f, 0.18f, 1f);
                 Debug.LogWarning("[GalleryHubUI] 找不到缩略图: Resources/" + entry.Thumbnail);
             }
+
+            EnsureSelectedVisible();
+        }
+
+        /// <summary>让当前选中卡片保持在左侧滚动视口内（按布局参数精确计算，不依赖当帧布局重建）。</summary>
+        private void EnsureSelectedVisible()
+        {
+            if (_scrollRect == null || _contentRt == null || _scrollRect.viewport == null)
+            {
+                return;
+            }
+
+            float viewH = _scrollRect.viewport.rect.height;
+            if (viewH <= 1f)
+            {
+                return;
+            }
+
+            int count = GalleryCatalog.Entries.Length;
+            float contentH = count * CardHeight + Mathf.Max(0, count - 1) * CardSpacing;
+            float maxOffset = Mathf.Max(0f, contentH - viewH);
+            if (maxOffset <= 0.01f)
+            {
+                _scrollRect.verticalNormalizedPosition = 1f;
+                return;
+            }
+
+            float cardTop = _selectedIndex * (CardHeight + CardSpacing);
+            float cardBottom = cardTop + CardHeight;
+            float currentOffset = (1f - Mathf.Clamp01(_scrollRect.verticalNormalizedPosition)) * maxOffset;
+
+            if (cardTop < currentOffset)
+            {
+                currentOffset = cardTop;
+            }
+            else if (cardBottom > currentOffset + viewH)
+            {
+                currentOffset = cardBottom - viewH;
+            }
+
+            currentOffset = Mathf.Clamp(currentOffset, 0f, maxOffset);
+            _scrollRect.verticalNormalizedPosition = 1f - currentOffset / maxOffset;
         }
 
         internal void Hover(int index, bool isHover)

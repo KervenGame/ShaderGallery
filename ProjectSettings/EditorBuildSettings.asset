@@ -47,6 +47,24 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Demo/Scenes/CustomLighting.unity
     guid: aa22599e3c378e74384f8d4266f89c4d
+  - enabled: 1
+    path: Assets/Demo/Scenes/ProximityDissolve.unity
+    guid: 13a5cd1bcacca2d46bc3f1670a9d08db
+  - enabled: 1
+    path: Assets/Demo/Scenes/ModelSlice.unity
+    guid: 2c178a8329dd6ab4a97ed72262a1eda4
+  - enabled: 1
+    path: Assets/Demo/Scenes/SnowCover.unity
+    guid: af6a11d649e9d2c41b74ef3609490d78
+  - enabled: 1
+    path: Assets/Demo/Scenes/Fire.unity
+    guid: 6bdd8b50450e78549851fb3c3151455d
+  - enabled: 1
+    path: Assets/Demo/Scenes/Lightning.unity
+    guid: 0bf1b154c89d57b43854a3e69a41aabc
+  - enabled: 1
+    path: Assets/Demo/Scenes/LiquidLoading.unity
+    guid: bf3ee504f9aa57b41a446bae72846e5d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

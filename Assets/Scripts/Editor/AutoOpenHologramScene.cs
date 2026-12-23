@@ -94,6 +94,24 @@ namespace ShaderGallery.EditorTools
         [MenuItem("ShaderGallery/打开自定义光照演示场景", false, 12)]
         public static void OpenCustomLightingFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/CustomLighting.unity");
 
+        [MenuItem("ShaderGallery/打开局部溶解演示场景", false, 13)]
+        public static void OpenProximityDissolveFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/ProximityDissolve.unity");
+
+        [MenuItem("ShaderGallery/打开模型裁切演示场景", false, 14)]
+        public static void OpenModelSliceFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/ModelSlice.unity");
+
+        [MenuItem("ShaderGallery/打开积雪覆盖演示场景", false, 15)]
+        public static void OpenSnowCoverFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/SnowCover.unity");
+
+        [MenuItem("ShaderGallery/打开无贴图火焰演示场景", false, 16)]
+        public static void OpenFireFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/Fire.unity");
+
+        [MenuItem("ShaderGallery/打开无贴图闪电演示场景", false, 17)]
+        public static void OpenLightningFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/Lightning.unity");
+
+        [MenuItem("ShaderGallery/打开Loading水球演示场景", false, 18)]
+        public static void OpenLiquidLoadingFromMenu() => OpenSceneSafe("Assets/Demo/Scenes/LiquidLoading.unity");
+
         private static void OpenSceneSafe(string path)
         {
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())

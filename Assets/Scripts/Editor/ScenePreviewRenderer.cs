@@ -14,6 +14,14 @@ namespace ShaderGallery.EditorTools
         public static void RenderEnergyOrb() =>
             Render("Assets/Demo/Scenes/EnergyOrb.unity", "EnergyOrb_Preview.png", "EnergyOrb");
 
+        /// <summary>重渲受双 Pass LightMode 修复影响的两张主预览图与溶解过程对照图。</summary>
+        public static void RenderDissolveAndEnergyOrbPreviews()
+        {
+            RenderDissolve();
+            RenderDissolveSequence();
+            RenderEnergyOrb();
+        }
+
         /// <summary>主预览图：停在中途进度，突出烧灼边缘。</summary>
         public static void RenderDissolve() =>
             Render("Assets/Demo/Scenes/Dissolve.unity", "Dissolve_Preview.png", "Dissolve", 0.5f);
@@ -22,9 +30,115 @@ namespace ShaderGallery.EditorTools
         public static void RenderToonWater() =>
             Render("Assets/Demo/Scenes/ToonWater.unity", "ToonWater_Preview.png", "ToonWater");
 
-        /// <summary>屏幕后处理预览图。</summary>
+        /// <summary>屏幕后处理预览图（开启马赛克 / 色调分离 / 水波纹，并推进时间到波纹清晰的相位）。</summary>
         public static void RenderScreenFX() =>
-            Render("Assets/Demo/Scenes/ScreenFX.unity", "ScreenFX_Preview.png", "ScreenFX");
+            Render("Assets/Demo/Scenes/ScreenFX.unity", "ScreenFX_Preview.png", "ScreenFX", -1f, -1f, -1f, 4.2f);
+
+        /// <summary>局部溶解预览图：侵蚀核心贴在球体左前侧，蚀出深月牙缺口。</summary>
+        public static void RenderProximityDissolve()
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/ProximityDissolve.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.ProximityDissolve.ProximityDissolveController>();
+            if (controller == null)
+            {
+                Debug.LogError("[ScenePreviewRenderer] 场景中没有 ProximityDissolveController");
+                return;
+            }
+
+            controller.enabled = false;
+            controller.SetCenterPosition(new Vector3(-0.95f, 1.5f, -0.2f));
+            CaptureCamera("ProximityDissolve_Preview.png", "ProximityDissolve", 2.6f);
+        }
+
+        /// <summary>模型裁切预览图：斜切到约 46% 进度，露出激光切缘与网格断面。</summary>
+        public static void RenderModelSlice()
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/ModelSlice.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.ModelSlice.ModelSliceController>();
+            if (controller == null)
+            {
+                Debug.LogError("[ScenePreviewRenderer] 场景中没有 ModelSliceController");
+                return;
+            }
+
+            controller.enabled = false;
+            controller.SetProgress(0.38f);
+            CaptureCamera("ModelSlice_Preview.png", "ModelSlice", 3.2f);
+        }
+
+        /// <summary>积雪覆盖预览图：约 62% 进度，平顶厚雪、斜坡覆雪、竖壁露岩。</summary>
+        public static void RenderSnowCover()
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/SnowCover.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.SnowCover.SnowCoverController>();
+            if (controller == null)
+            {
+                Debug.LogError("[ScenePreviewRenderer] 场景中没有 SnowCoverController");
+                return;
+            }
+
+            controller.enabled = false;
+            controller.SetProgress(0.62f);
+            CaptureCamera("SnowCover_Preview.png", "SnowCover", 2f);
+        }
+
+        /// <summary>无贴图火焰预览图：固定时间相位与火光强度。</summary>
+        public static void RenderFire()
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/Fire.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.Fire.FireController>();
+            if (controller != null)
+            {
+                controller.enabled = false;
+                controller.ApplyPose(3.4f);
+            }
+            CaptureCamera("Fire_Preview.png", "Fire", 3.4f);
+        }
+
+        /// <summary>无贴图闪电预览图：停在主回击最亮时刻，固定种子保证可复现。</summary>
+        public static void RenderLightning() => RenderLightning(12.4f);
+
+        public static void RenderLightning(float seed)
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/Lightning.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.Lightning.LightningController>();
+            if (controller == null)
+            {
+                Debug.LogError("[ScenePreviewRenderer] 场景中没有 LightningController");
+                return;
+            }
+
+            controller.enabled = false;
+            controller.SetStrike(1f, seed);
+            CaptureCamera("Lightning_Preview.png", "Lightning", 5f);
+        }
+
+        /// <summary>Loading 水球预览图：停在 62% 水位，双载体同步。</summary>
+        public static void RenderLiquidLoading()
+        {
+            EditorSceneManager.OpenScene("Assets/Demo/Scenes/LiquidLoading.unity");
+            var controller = Object.FindAnyObjectByType<ShaderGallery.LiquidLoading.LiquidLoadingController>();
+            if (controller == null)
+            {
+                Debug.LogError("[ScenePreviewRenderer] 场景中没有 LiquidLoadingController");
+                return;
+            }
+
+            controller.enabled = false;
+            controller.SetFill(0.62f);
+            CaptureCamera("LiquidLoading_Preview.png", "LiquidLoading", 2.15f);
+        }
+
+        /// <summary>一次渲染第四阶段全部 6 张新效果预览图。</summary>
+        public static void RenderPhase4Batch1()
+        {
+            RenderProximityDissolve();
+            RenderModelSlice();
+            RenderSnowCover();
+            RenderFire();
+            RenderLightning();
+            RenderLiquidLoading();
+        }
 
         /// <summary>技能范围指示圈预览图：停在充能 62% 的进度。</summary>
         public static void RenderSkillRange() =>
@@ -124,7 +238,7 @@ namespace ShaderGallery.EditorTools
             Debug.Log("[ScenePreviewRenderer] 溶解过程对照图已输出: " + outPath);
         }
 
-        private static void Render(string scenePath, string fileName, string label, float dissolveThreshold = -1f, float skillFill = -1f, float freezeProgress = -1f)
+        private static void Render(string scenePath, string fileName, string label, float dissolveThreshold = -1f, float skillFill = -1f, float freezeProgress = -1f, float baseTime = -1f)
         {
             EditorSceneManager.OpenScene(scenePath);
 
@@ -162,10 +276,15 @@ namespace ShaderGallery.EditorTools
                 }
             }
 
+            CaptureCamera(fileName, label, baseTime);
+        }
+
+        private static void CaptureCamera(string fileName, string label, float baseTime = -1f)
+        {
             var cam = Camera.main;
             if (cam == null)
             {
-                Debug.LogError("[ScenePreviewRenderer] 未找到主相机: " + scenePath);
+                Debug.LogError("[ScenePreviewRenderer] 未找到主相机: " + label);
                 return;
             }
 
@@ -179,9 +298,14 @@ namespace ShaderGallery.EditorTools
 
             cam.targetTexture = rt;
 
-            // 动画类效果：多渲染几帧，让 _Time 推进到有代表性的相位
+            // 动画类效果：多渲染几帧；baseTime >= 0 时显式推进全局 _Time，确保批量离线渲染也处在有代表性的相位
             for (int i = 0; i < 6; i++)
             {
+                if (baseTime >= 0f)
+                {
+                    float t = baseTime + i * 0.06f;
+                    Shader.SetGlobalVector("_Time", new Vector4(t, t, t * 2f, t * 3f));
+                }
                 cam.Render();
             }
 
@@ -199,6 +323,8 @@ namespace ShaderGallery.EditorTools
 
             cam.targetTexture = null;
             rt.Release();
+            Object.DestroyImmediate(rt);
+            Object.DestroyImmediate(tex);
         }
     }
 }

@@ -39,7 +39,40 @@ namespace ShaderGallery.EditorTools
             Render("ToonCel", "Assets/Demo/Scenes/ToonCel.unity", 32, ToonCelPose);
             Render("CustomLighting", "Assets/Demo/Scenes/CustomLighting.unity", 36, CustomLightingPose);
 
+            Render("ProximityDissolve", "Assets/Demo/Scenes/ProximityDissolve.unity", 36, ProximityPose);
+            Render("ModelSlice", "Assets/Demo/Scenes/ModelSlice.unity", 32, ModelSlicePose);
+            Render("SnowCover", "Assets/Demo/Scenes/SnowCover.unity", 32, SnowCoverPose);
+            Render("Fire", "Assets/Demo/Scenes/Fire.unity", 28, FirePose);
+            Render("Lightning", "Assets/Demo/Scenes/Lightning.unity", 32, LightningPose);
+            Render("LiquidLoading", "Assets/Demo/Scenes/LiquidLoading.unity", 32, LiquidPose);
+
             Debug.Log("[GifFrameRenderer] 全部帧渲染完成");
+        }
+
+        /// <summary>单独重渲模型裁切的 GIF 帧（便于微调进度区间后快速更新）。</summary>
+        public static void RenderModelSliceFrames()
+        {
+            Render("ModelSlice", "Assets/Demo/Scenes/ModelSlice.unity", 32, ModelSlicePose);
+        }
+
+        /// <summary>单独重渲溶解与能量球的 GIF 帧（用于双 Pass 修复后快速更新素材）。</summary>
+        public static void RenderDissolveAndEnergyOrbFrames()
+        {
+            Render("Dissolve", "Assets/Demo/Scenes/Dissolve.unity", 32, DissolvePose);
+            Render("EnergyOrb", "Assets/Demo/Scenes/EnergyOrb.unity", 28, OrbPose);
+            Debug.Log("[GifFrameRenderer] Dissolve 与 EnergyOrb 帧重渲完成");
+        }
+
+        [MenuItem("ShaderGallery/渲染第四阶段 GIF 帧序列", false, 31)]
+        public static void RenderPhase4()
+        {
+            Render("ProximityDissolve", "Assets/Demo/Scenes/ProximityDissolve.unity", 36, ProximityPose);
+            Render("ModelSlice", "Assets/Demo/Scenes/ModelSlice.unity", 32, ModelSlicePose);
+            Render("SnowCover", "Assets/Demo/Scenes/SnowCover.unity", 32, SnowCoverPose);
+            Render("Fire", "Assets/Demo/Scenes/Fire.unity", 28, FirePose);
+            Render("Lightning", "Assets/Demo/Scenes/Lightning.unity", 32, LightningPose);
+            Render("LiquidLoading", "Assets/Demo/Scenes/LiquidLoading.unity", 32, LiquidPose);
+            Debug.Log("[GifFrameRenderer] 第四阶段帧渲染完成");
         }
 
         public static void Render(string name, string scenePath, int frameCount, Action<float> pose)
@@ -320,6 +353,70 @@ namespace ShaderGallery.EditorTools
         {
             // 0→1→0，两端速度一致，循环时没有跳变
             return 1f - Mathf.Abs(t * 2f - 1f);
+        }
+
+        private static void ProximityPose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.ProximityDissolve.ProximityDissolveController>();
+            if (controller == null) return;
+            // 利萨茹周期 = 2π / orbitSpeed，按整周期推进实现首尾相接
+            float period = (Mathf.PI * 2f) / Mathf.Max(controller.orbitSpeed, 0.01f);
+            controller.SetOrbitTime(t * period);
+        }
+
+        private static void ModelSlicePose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.ModelSlice.ModelSliceController>();
+            if (controller == null) return;
+            // 只在 8% ~ 62% 之间往返：不切到全光，保证每一帧都能清楚看到断面网格与切缘
+            controller.SetProgress(Mathf.Lerp(0.08f, 0.62f, TriangleWave(t)));
+        }
+
+        private static void SnowCoverPose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.SnowCover.SnowCoverController>();
+            if (controller == null) return;
+            controller.SetProgress(TriangleWave(t));
+        }
+
+        private static void FirePose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.Fire.FireController>();
+            if (controller == null) return;
+            controller.ApplyPose(t * 8f);
+        }
+
+        private static void LightningPose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.Lightning.LightningController>();
+            if (controller == null) return;
+
+            // 两次落雷峰值精确对齐第 6 帧（6/32）与第 22 帧（22/32），避免窄脉冲在离散采样下漏掉峰值
+            const float c1 = 6f / 32f, c2 = 22f / 32f;
+            float d1 = Mathf.Abs(t - c1);
+            float d2 = Mathf.Abs(t - c2);
+
+            if (d1 <= 0.11f)
+            {
+                float env = (1f - d1 / 0.11f) * (0.85f + 0.15f * Mathf.Cos(d1 * 120f));
+                controller.SetStrike(Mathf.Clamp01(env), 12.4f);
+            }
+            else if (d2 <= 0.11f)
+            {
+                float env = (1f - d2 / 0.11f) * (0.85f + 0.15f * Mathf.Cos(d2 * 120f));
+                controller.SetStrike(Mathf.Clamp01(env), 58.2f);
+            }
+            else
+            {
+                controller.SetStrike(0f, 12.4f);
+            }
+        }
+
+        private static void LiquidPose(float t)
+        {
+            var controller = UnityEngine.Object.FindAnyObjectByType<ShaderGallery.LiquidLoading.LiquidLoadingController>();
+            if (controller == null) return;
+            controller.SetFill(t);
         }
     }
 }

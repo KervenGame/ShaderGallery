@@ -63,7 +63,7 @@ namespace ShaderGallery.Gallery
                 EnglishName = "Screen FX",
                 SceneName = "ScreenFX",
                 Thumbnail = "GalleryPreviews/ScreenFX_Preview",
-                Tags = "高斯模糊 · 噪声扭曲 · 热浪",
+                Tags = "马赛克色阶 · 水波纹 · 模糊扭曲热浪",
                 Description = "采样不透明纹理做全屏效果，三种强度可独立调节。"
             },
             new Entry
@@ -137,6 +137,60 @@ namespace ShaderGallery.Gallery
                 Thumbnail = "GalleryPreviews/CustomLighting_Preview",
                 Tags = "Oren-Nayar · Minnaert · 各向异性",
                 Description = "自己实现 BRDF：Lambert / Half-Lambert / Oren-Nayar / Minnaert / 次表面 / 各向异性六种模型并排对照。"
+            },
+            new Entry
+            {
+                DisplayName = "局部溶解",
+                EnglishName = "Proximity Dissolve",
+                SceneName = "ProximityDissolve",
+                Thumbnail = "GalleryPreviews/ProximityDissolve_Preview",
+                Tags = "球心距离场 · 侵蚀核心 · 右键牵引",
+                Description = "以运动核心的世界坐标计算球形距离场并叠加 3D 噪声，核心靠近哪里就局部蚀穿哪里并留下等离子发光边；按住右键可用鼠标牵引核心。"
+            },
+            new Entry
+            {
+                DisplayName = "模型裁切",
+                EnglishName = "Model Slice",
+                SceneName = "ModelSlice",
+                Thumbnail = "GalleryPreviews/ModelSlice_Preview",
+                Tags = "平面方程 · 倾斜裁切 · 截面网格",
+                Description = "沿任意倾斜平面裁切物体，激光切缘 + 抗锯齿技术网格断面，阴影与深度同步裁剪；带跟随切面的激光指示框。"
+            },
+            new Entry
+            {
+                DisplayName = "积雪覆盖",
+                EnglishName = "Snow Cover",
+                SceneName = "SnowCover",
+                Thumbnail = "GalleryPreviews/SnowCover_Preview",
+                Tags = "N·Up 阈值 · 噪声雪线 · 雪晶闪点",
+                Description = "用法线与正上方点积叠加噪声控制积雪，平顶先积、竖壁不积；支持进度落雪/融雪、视角相关雪晶闪点与阴影投射。"
+            },
+            new Entry
+            {
+                DisplayName = "无贴图火焰",
+                EnglishName = "Procedural Fire",
+                SceneName = "Fire",
+                Thumbnail = "GalleryPreviews/Fire_Preview",
+                Tags = "双层 Voronoi · 无贴图 · 火光闪烁",
+                Description = "双层 Voronoi 融合 + 内外距离场遮罩程序化生成火舌，不依赖任何贴图；星形交叉面片立体燃烧，配柴堆石圈与同步闪烁火光。"
+            },
+            new Entry
+            {
+                DisplayName = "无贴图闪电",
+                EnglishName = "Procedural Lightning",
+                SceneName = "Lightning",
+                Thumbnail = "GalleryPreviews/Lightning_Preview",
+                Tags = "噪声折线 · 自动分叉 · 多重回击",
+                Description = "多倍频噪声折线主干 + 垂直投影距离分支，每次闪击换随机种子生成新形状；多重回击频闪联动点光，面片自动朝向相机。"
+            },
+            new Entry
+            {
+                DisplayName = "Loading 水球",
+                EnglishName = "Liquid Loading",
+                SceneName = "LiquidLoading",
+                Thumbnail = "GalleryPreviews/LiquidLoading_Preview",
+                Tags = "UV 液面 · 双波叠加 · Quad/UI 通用",
+                Description = "纯 UV 圆遮罩 + 双正弦液面 + 上升气泡的 2D 水球，同一份手写 HLSL 同时驱动 3D Quad 和 UGUI Image，水位循环充能。"
             }
         };
     }
