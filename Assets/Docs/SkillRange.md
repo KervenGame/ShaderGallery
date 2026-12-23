@@ -1,6 +1,6 @@
 # 技能范围指示圈（Skill Range Indicator）
 
-![预览](../Screenshots/SkillRange_Preview.png)
+![预览](../../Screenshots/SkillRange_Preview.png)
 
 ## 效果目标
 

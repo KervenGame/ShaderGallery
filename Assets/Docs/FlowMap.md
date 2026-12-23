@@ -1,6 +1,6 @@
 # 流光材质 Flow Map（FlowMap）
 
-![预览](../Screenshots/FlowMap_Preview.png)
+![预览](../../Screenshots/FlowMap_Preview.png)
 
 ## 效果目标
 

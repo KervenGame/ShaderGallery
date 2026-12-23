@@ -1,6 +1,6 @@
 # 冰冻 / 石化渐变材质（Freeze / Petrify）
 
-![预览](../Screenshots/Freeze_Preview.png)
+![预览](../../Screenshots/Freeze_Preview.png)
 
 ## 效果目标
 

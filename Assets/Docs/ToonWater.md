@@ -1,6 +1,6 @@
 # 卡通水面（Toon Water）
 
-![预览](../Screenshots/ToonWater_Preview.png)
+![预览](../../Screenshots/ToonWater_Preview.png)
 
 ## 效果目标
 

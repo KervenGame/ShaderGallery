@@ -1,6 +1,6 @@
 # 屏幕空间折射（ScreenRefraction）
 
-![预览](../Screenshots/ScreenRefraction_Preview.png)
+![预览](../../Screenshots/ScreenRefraction_Preview.png)
 
 ## 效果目标
 

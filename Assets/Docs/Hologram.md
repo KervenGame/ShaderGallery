@@ -1,6 +1,6 @@
 # 全息投影（Hologram）
 
-![预览](../Screenshots/Hologram_Preview.png)
+![预览](../../Screenshots/Hologram_Preview.png)
 
 ## 效果目标
 

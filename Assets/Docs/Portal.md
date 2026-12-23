@@ -1,6 +1,6 @@
 # 传送门效果（Portal）
 
-![预览](../Screenshots/Portal_Preview.png)
+![预览](../../Screenshots/Portal_Preview.png)
 
 ## 效果目标
 

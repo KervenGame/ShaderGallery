@@ -1,6 +1,6 @@
 # 体积光（Volumetric Light / God Rays）
 
-![预览](../Screenshots/VolumetricLight_Preview.png)
+![预览](../../Screenshots/VolumetricLight_Preview.png)
 
 ## 效果目标
 

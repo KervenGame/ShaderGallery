@@ -1,6 +1,6 @@
 # 自定义光照模型（CustomLighting）
 
-![预览](../Screenshots/CustomLighting_Preview.png)
+![预览](../../Screenshots/CustomLighting_Preview.png)
 
 ## 效果目标
 

@@ -1,6 +1,6 @@
 # 描边 + 卡渲（ToonCel）
 
-![预览](../Screenshots/ToonCel_Preview.png)
+![预览](../../Screenshots/ToonCel_Preview.png)
 
 ## 效果目标
 
