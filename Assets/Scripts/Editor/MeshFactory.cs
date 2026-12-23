@@ -152,6 +152,129 @@ namespace ShaderGallery.EditorTools
             return mesh;
         }
 
+        private const string ThinRingMeshPath = "Assets/Meshes/ThinRing.asset";
+
+        /// <summary>细管霓虹圆环网格（在 XZ 平面），用作目标靶环 / 装饰光环，避免默认 Torus 管径过粗。</summary>
+        public static Mesh GetThinRingMesh(int majorSegments = 96, int minorSegments = 16,
+                                          float majorRadius = 0.46f, float minorRadius = 0.022f)
+        {
+            var cached = AssetDatabase.LoadAssetAtPath<Mesh>(ThinRingMeshPath);
+            if (cached != null)
+            {
+                return cached;
+            }
+
+            var vertices = new List<Vector3>();
+            var normals = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var triangles = new List<int>();
+
+            for (int i = 0; i <= majorSegments; i++)
+            {
+                float u = (float)i / majorSegments;
+                float theta = u * Mathf.PI * 2f;
+                Vector3 center = new Vector3(Mathf.Cos(theta) * majorRadius, 0f, Mathf.Sin(theta) * majorRadius);
+                Vector3 dirOut = new Vector3(Mathf.Cos(theta), 0f, Mathf.Sin(theta));
+
+                for (int j = 0; j <= minorSegments; j++)
+                {
+                    float v = (float)j / minorSegments;
+                    float phi = v * Mathf.PI * 2f;
+                    Vector3 normal = dirOut * Mathf.Cos(phi) + Vector3.up * Mathf.Sin(phi);
+                    vertices.Add(center + normal * minorRadius);
+                    normals.Add(normal);
+                    uvs.Add(new Vector2(u, v));
+                }
+            }
+
+            int ring = minorSegments + 1;
+            for (int i = 0; i < majorSegments; i++)
+            {
+                for (int j = 0; j < minorSegments; j++)
+                {
+                    int a = i * ring + j;
+                    int b = a + ring;
+                    triangles.Add(a);
+                    triangles.Add(a + 1);
+                    triangles.Add(b);
+
+                    triangles.Add(a + 1);
+                    triangles.Add(b + 1);
+                    triangles.Add(b);
+                }
+            }
+
+            var mesh = new Mesh { name = "ThinRing" };
+            mesh.SetVertices(vertices);
+            mesh.SetNormals(normals);
+            mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateBounds();
+            mesh.UploadMeshData(false);
+            AssetDatabase.CreateAsset(mesh, ThinRingMeshPath);
+            return mesh;
+        }
+
+        private const string FlagMeshPath = "Assets/Meshes/FlagMesh.asset";
+
+        /// <summary>
+        /// 旗面细分网格：位于本地 XY 平面，左边缘 x=0 固定在旗杆上（UV.x=0），右侧自由端 UV.x=1。
+        /// </summary>
+        public static Mesh GetFlagMesh(float width = 2.4f, float height = 1.5f, int segX = 80, int segY = 48)
+        {
+            var cached = AssetDatabase.LoadAssetAtPath<Mesh>(FlagMeshPath);
+            if (cached != null)
+            {
+                return cached;
+            }
+
+            var vertices = new List<Vector3>();
+            var normals = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var triangles = new List<int>();
+
+            int row = segX + 1;
+            for (int y = 0; y <= segY; y++)
+            {
+                float v = (float)y / segY;
+                for (int x = 0; x <= segX; x++)
+                {
+                    float u = (float)x / segX;
+                    vertices.Add(new Vector3(u * width, v * height, 0f));
+                    normals.Add(new Vector3(0f, 0f, 1f));
+                    uvs.Add(new Vector2(u, v));
+                }
+            }
+
+            for (int y = 0; y < segY; y++)
+            {
+                for (int x = 0; x < segX; x++)
+                {
+                    int a = y * row + x;
+                    int b = a + row;
+                    // 绕序与 HighPolySphere 保持一致（Cross(v1-v0, v2-v0) 指向 +Z 法线）
+                    triangles.Add(a);
+                    triangles.Add(a + 1);
+                    triangles.Add(b);
+
+                    triangles.Add(a + 1);
+                    triangles.Add(b + 1);
+                    triangles.Add(b);
+                }
+            }
+
+            var mesh = new Mesh { name = "FlagMesh" };
+            mesh.SetVertices(vertices);
+            mesh.SetNormals(normals);
+            mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateBounds();
+            mesh.UploadMeshData(false);
+
+            AssetDatabase.CreateAsset(mesh, FlagMeshPath);
+            return mesh;
+        }
+
         private const string WaterPlaneMeshPath = "Assets/Meshes/WaterPlane.asset";
 
         /// <summary>
