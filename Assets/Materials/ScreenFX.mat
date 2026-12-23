@@ -25,16 +25,23 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _BlurRadius: 2
+    - _BlurRadius: 0
     - _DistortScale: 8
     - _DistortSpeed: 1
-    - _DistortStrength: 0.006
+    - _DistortStrength: 0.004
     - _HeatHeight: 0.45
     - _HeatScale: 18
     - _HeatSpeed: 2.2
-    - _HeatStrength: 0.016
-    - _Vignette: 0.32
+    - _HeatStrength: 0.012
+    - _PixelSize: 5
+    - _PosterizeSteps: 18
+    - _RippleDecay: 2.4
+    - _RippleFrequency: 38
+    - _RippleSpeed: 7
+    - _RippleStrength: 0.016
+    - _Vignette: 0.22
     m_Colors:
+    - _RippleCenter: {r: 0.42, g: 0.56, b: 0, a: 0}
     - _Tint: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

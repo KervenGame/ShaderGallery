@@ -16,6 +16,17 @@ Shader "ShaderGallery/ScreenFX"
         _HeatSpeed ("热浪上升速度", Range(-5, 5)) = 2.2
         _HeatHeight ("热浪影响高度", Range(0.05, 1)) = 0.45
 
+        [Header(Mosaic)]
+        _PixelSize ("马赛克块大小（0 = 关闭）", Range(0, 64)) = 0
+        _PosterizeSteps ("色调分离色阶（0 = 关闭）", Range(0, 32)) = 0
+
+        [Header(Ripple)]
+        _RippleStrength ("水波纹强度（0 = 关闭）", Range(0, 0.08)) = 0
+        _RippleFrequency ("水波纹频率", Range(10, 120)) = 55
+        _RippleSpeed ("水波纹扩散速度", Range(-20, 20)) = 6
+        _RippleDecay ("水波纹距离衰减", Range(0.5, 12)) = 3.5
+        _RippleCenter ("水波纹中心（UV，脚本驱动）", Vector) = (0.5, 0.5, 0, 0)
+
         [Header(Color)]
         _Tint ("画面色调", Color) = (1, 1, 1, 1)
         _Vignette ("暗角强度", Range(0, 1)) = 0.32
@@ -62,6 +73,8 @@ Shader "ShaderGallery/ScreenFX"
             };
 
             CBUFFER_START(UnityPerMaterial)
+                float4 _RippleCenter;
+                float4 _Tint;
                 float  _BlurRadius;
                 float  _DistortStrength;
                 float  _DistortScale;
@@ -70,7 +83,12 @@ Shader "ShaderGallery/ScreenFX"
                 float  _HeatScale;
                 float  _HeatSpeed;
                 float  _HeatHeight;
-                float4 _Tint;
+                float  _PixelSize;
+                float  _PosterizeSteps;
+                float  _RippleStrength;
+                float  _RippleFrequency;
+                float  _RippleSpeed;
+                float  _RippleDecay;
                 float  _Vignette;
             CBUFFER_END
 
@@ -151,19 +169,51 @@ Shader "ShaderGallery/ScreenFX"
                 uv.x += heat * _HeatStrength * heatMask;
                 uv.y += heat * _HeatStrength * 0.35 * heatMask;
 
-                // ---- 模糊：按像素半径做 9 抽头高斯 ----
+                // ---- 水波纹：以中心为圆心的正弦扩散环沿径向推拉 UV（原文 #17 思路）----
+                if (_RippleStrength > 0.0001)
+                {
+                    float aspect = _ScreenParams.x / max(_ScreenParams.y, 1.0);
+                    float2 delta = uv - _RippleCenter.xy;
+                    delta.x *= aspect;
+                    float dist = length(delta);
+                    // 回到 UV 空间的单位方向向量
+                    float2 dirUV = float2(delta.x / aspect, delta.y) / max(dist, 0.0001);
+                    float wave = sin(dist * _RippleFrequency - t * _RippleSpeed);
+                    float envelope = exp(-dist * _RippleDecay);
+                    uv += dirUV * wave * envelope * _RippleStrength;
+                }
+
+                // ---- 马赛克：把采样 UV 吸附到像素块的中心（块大小 0/1 时关闭）----
+                float2 sampleUV = uv;
+                if (_PixelSize > 0.5)
+                {
+                    float2 texel = _CameraOpaqueTexture_TexelSize.xy;
+                    float block = max(floor(_PixelSize + 0.5), 2.0);
+                    float2 pixelCoord = sampleUV / texel;
+                    sampleUV = (floor(pixelCoord / block) + 0.5) * block * texel;
+                    sampleUV = saturate(sampleUV);
+                }
+
+                // ---- 模糊：按像素半径做 9 抽头高斯（与马赛克叠加时先块采样再高斯，块内颜色柔和）----
                 float3 col;
                 if (_BlurRadius > 0.01)
                 {
-                    col = SampleBlurred(uv, _CameraOpaqueTexture_TexelSize.xy, _BlurRadius);
+                    col = SampleBlurred(sampleUV, _CameraOpaqueTexture_TexelSize.xy, _BlurRadius);
                 }
                 else
                 {
-                    col = SampleSceneColor(uv);
+                    col = SampleSceneColor(sampleUV);
                 }
 
                 // ---- 色调与暗角 ----
                 col *= _Tint.rgb;
+
+                // ---- 色调分离（Posterize 节点同款公式：floor(col / step) * step，0 = 关闭）----
+                if (_PosterizeSteps > 0.5)
+                {
+                    float stepSize = 1.0 / max(floor(_PosterizeSteps + 0.5), 1.0);
+                    col = floor(col / stepSize) * stepSize;
+                }
                 float2 vc = input.uv - 0.5;
                 float vig = smoothstep(0.30, 1.0, dot(vc, vc) * 2.0);
                 col *= 1.0 - _Vignette * vig;

@@ -4,6 +4,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using ShaderGallery.ParameterPanel;
+using ShaderGallery.ScreenFX;
 
 namespace ShaderGallery.EditorTools
 {
@@ -72,16 +73,23 @@ namespace ShaderGallery.EditorTools
                 material.shader = shader;
             }
 
-            material.SetFloat("_BlurRadius", 2f);
-            material.SetFloat("_DistortStrength", 0.006f);
+            material.SetFloat("_BlurRadius", 0f);
+            material.SetFloat("_DistortStrength", 0.004f);
             material.SetFloat("_DistortScale", 8f);
             material.SetFloat("_DistortSpeed", 1f);
-            material.SetFloat("_HeatStrength", 0.016f);
+            material.SetFloat("_HeatStrength", 0.012f);
             material.SetFloat("_HeatScale", 18f);
             material.SetFloat("_HeatSpeed", 2.2f);
             material.SetFloat("_HeatHeight", 0.45f);
+            material.SetFloat("_PixelSize", 5f);
+            material.SetFloat("_PosterizeSteps", 18f);
+            material.SetFloat("_RippleStrength", 0.016f);
+            material.SetFloat("_RippleFrequency", 38f);
+            material.SetFloat("_RippleSpeed", 7f);
+            material.SetFloat("_RippleDecay", 2.4f);
+            material.SetVector("_RippleCenter", new Vector4(0.42f, 0.56f, 0f, 0f));
             material.SetColor("_Tint", Color.white);
-            material.SetFloat("_Vignette", 0.32f);
+            material.SetFloat("_Vignette", 0.22f);
 
             EditorUtility.SetDirty(material);
             return material;
@@ -211,20 +219,31 @@ namespace ShaderGallery.EditorTools
             fxRenderer.shadowCastingMode = ShadowCastingMode.Off;
             fxRenderer.receiveShadows = false;
 
+            // ---- 水波纹中心控制器：只写 Vector 属性，不和滑条冲突 ----
+            var fxController = fxGo.AddComponent<ScreenFXController>();
+            fxController.targetMaterial = material;
+            fxController.autoDriftCenter = true;
+
             // ---- 运行时调参面板 ----
             var panel = fxGo.AddComponent<MaterialParameterPanel>();
             panel.targetMaterial = material;
             panel.floatParameters = new[]
             {
-                new MaterialParameterPanel.FloatParameter { displayName = "模糊半径", propertyName = "_BlurRadius", min = 0f, max = 24f, value = 2f },
-                new MaterialParameterPanel.FloatParameter { displayName = "扭曲强度", propertyName = "_DistortStrength", min = 0f, max = 0.2f, value = 0.006f },
+                new MaterialParameterPanel.FloatParameter { displayName = "模糊半径", propertyName = "_BlurRadius", min = 0f, max = 24f, value = 0f },
+                new MaterialParameterPanel.FloatParameter { displayName = "马赛克块大小", propertyName = "_PixelSize", min = 0f, max = 64f, value = 5f },
+                new MaterialParameterPanel.FloatParameter { displayName = "色调分离色阶", propertyName = "_PosterizeSteps", min = 0f, max = 32f, value = 18f },
+                new MaterialParameterPanel.FloatParameter { displayName = "水波纹强度", propertyName = "_RippleStrength", min = 0f, max = 0.08f, value = 0.016f },
+                new MaterialParameterPanel.FloatParameter { displayName = "水波纹频率", propertyName = "_RippleFrequency", min = 10f, max = 120f, value = 38f },
+                new MaterialParameterPanel.FloatParameter { displayName = "水波纹速度", propertyName = "_RippleSpeed", min = -20f, max = 20f, value = 7f },
+                new MaterialParameterPanel.FloatParameter { displayName = "水波纹衰减", propertyName = "_RippleDecay", min = 0.5f, max = 12f, value = 2.4f },
+                new MaterialParameterPanel.FloatParameter { displayName = "扭曲强度", propertyName = "_DistortStrength", min = 0f, max = 0.2f, value = 0.004f },
                 new MaterialParameterPanel.FloatParameter { displayName = "扭曲缩放", propertyName = "_DistortScale", min = 0.5f, max = 30f, value = 8f },
                 new MaterialParameterPanel.FloatParameter { displayName = "扭曲流速", propertyName = "_DistortSpeed", min = -5f, max = 5f, value = 1f },
-                new MaterialParameterPanel.FloatParameter { displayName = "热浪强度", propertyName = "_HeatStrength", min = 0f, max = 0.08f, value = 0.016f },
+                new MaterialParameterPanel.FloatParameter { displayName = "热浪强度", propertyName = "_HeatStrength", min = 0f, max = 0.08f, value = 0.012f },
                 new MaterialParameterPanel.FloatParameter { displayName = "热浪缩放", propertyName = "_HeatScale", min = 1f, max = 60f, value = 18f },
                 new MaterialParameterPanel.FloatParameter { displayName = "热浪上升速度", propertyName = "_HeatSpeed", min = -5f, max = 5f, value = 2.2f },
                 new MaterialParameterPanel.FloatParameter { displayName = "热浪影响高度", propertyName = "_HeatHeight", min = 0.05f, max = 1f, value = 0.45f },
-                new MaterialParameterPanel.FloatParameter { displayName = "暗角强度", propertyName = "_Vignette", min = 0f, max = 1f, value = 0.32f }
+                new MaterialParameterPanel.FloatParameter { displayName = "暗角强度", propertyName = "_Vignette", min = 0f, max = 1f, value = 0.22f }
             };
             panel.colorPropertyName = "_Tint";
             panel.colorValue = Color.white;
