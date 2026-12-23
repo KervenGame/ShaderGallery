@@ -44,4 +44,4 @@ ffmpeg -framerate 12 -i seq_%04d.png \
 
 - 提交信息使用中文
 - 一次提交只做一件事（新增一个效果 / 修一个 Bug）
-- 提交作者统一为 hankangwen <hankangwen@qq.com>
+- 提交作者统一为 KervenGame <22899493+KervenGame@users.noreply.github.com>（仓库本地 `git config` 配置，不使用全局用户配置）
